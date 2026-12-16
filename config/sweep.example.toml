@@ -1,0 +1,14 @@
+# Example for testing the planner. The pilot determines the real values before freezing.
+[main]
+replicates = 3
+control_replicates = 2
+matched = [2, 4, 8]
+include_n16 = false
+pilot_usd = 9.0  # Illustrative reservation; the completed pilot sets the real amount.
+
+[trial]
+rounds = 2
+researcher_budget = 0.5
+lead_manage_budget = 0.5
+lead_select_budget = 0.25
+workers = 2

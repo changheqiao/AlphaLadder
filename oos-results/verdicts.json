@@ -1,0 +1,2151 @@
+{
+ "rehearsal": false,
+ "days": 64,
+ "rules": {
+  "signal": {
+   "outcome": "support",
+   "mean_bps": 3.102642566146957,
+   "t": 4.20822851536979,
+   "parts_bps": [
+    2.1667762859395263,
+    1.0942213749621703,
+    6.091495098501433
+   ]
+  },
+  "beats_ten_factors": {
+   "outcome": "undecided",
+   "t": 0.785990536387201,
+   "conditions_above": 0.7647058823529411,
+   "rank_ic_difference": -0.0023947005251814674,
+   "agents_bps": 3.102642566146957,
+   "reference_bps": 4.41577769141782
+  },
+  "beats_brute_32": {
+   "outcome": "undecided",
+   "t": -0.35558745862829133,
+   "conditions_above": 0.35294117647058826,
+   "rank_ic_difference": 0.009805410236442463,
+   "agents_bps": 3.102642566146957,
+   "reference_bps": 5.217937160396849
+  },
+  "four_beat_one": {
+   "outcome": "support",
+   "pairs": 18,
+   "pairs_up": 13,
+   "difference_bps": 1.0289139130696143,
+   "t": 1.8513946580654808,
+   "rank_ic_difference": 0.004396234452482962
+  },
+  "ranking": {
+   "outcome": "support",
+   "spearman": 0.4566844919786096,
+   "conditions": 34
+  },
+  "ledger_l2": {
+   "outcome": "undecided",
+   "pairs": 3,
+   "pairs_up": 3,
+   "difference_bps": 1.091504771321603,
+   "t": 0.9446883931475242,
+   "rank_ic_difference": 0.028470309715595638
+  },
+  "ledger_l0": {
+   "outcome": "undecided",
+   "pairs": 3,
+   "pairs_up": 1,
+   "difference_bps": -0.1524584084884123,
+   "t": -0.1704715615040676,
+   "rank_ic_difference": 0.0021152381249565917
+  },
+  "roles": {
+   "outcome": "undecided",
+   "pairs": 3,
+   "pairs_up": 1,
+   "difference_bps": -2.8905087431770617,
+   "t": -0.8477761239568283,
+   "rank_ic_difference": -0.04580123940513433
+  }
+ },
+ "levels": {
+  "development_bps": 3.62203662477425,
+  "window_bps": 3.102642566146957,
+  "kept": 0.8566016546948458,
+  "kept_label": "very good",
+  "kept_se": 0.2035539780138517,
+  "pays_one_bp_a_side": true,
+  "by_condition": [
+   {
+    "condition": [
+     "E1",
+     "gpt-6.2-sol",
+     "L0",
+     2
+    ],
+    "development_bps": 2.789474974290277,
+    "window_bps": 2.9691757425797
+   },
+   {
+    "condition": [
+     "E1",
+     "gpt-6.2-sol",
+     "L0",
+     1
+    ],
+    "development_bps": 2.166298842298115,
+    "window_bps": 2.0953889134207495
+   },
+   {
+    "condition": [
+     "E1",
+     "gpt-6.2-sol",
+     "L0",
+     4
+    ],
+    "development_bps": 2.819777183261869,
+    "window_bps": 3.0254245377973668
+   },
+   {
+    "condition": [
+     "E1",
+     "gpt-6.2-sol",
+     "L0",
+     8
+    ],
+    "development_bps": 3.0596738237497836,
+    "window_bps": 3.794608740034306
+   },
+   {
+    "condition": [
+     "E1",
+     "claude-opus-5-5",
+     "L0",
+     1
+    ],
+    "development_bps": 1.6983108744433433,
+    "window_bps": 1.436672416750663
+   },
+   {
+    "condition": [
+     "E1",
+     "claude-opus-5-5",
+     "L0",
+     2
+    ],
+    "development_bps": 2.2445926680795396,
+    "window_bps": 3.2808720506421527
+   },
+   {
+    "condition": [
+     "E1",
+     "claude-opus-5-5",
+     "L0",
+     4
+    ],
+    "development_bps": 3.3707691647391047,
+    "window_bps": 3.1995862735848846
+   },
+   {
+    "condition": [
+     "E1",
+     "claude-opus-5-5",
+     "L0",
+     8
+    ],
+    "development_bps": 3.559100394684877,
+    "window_bps": 2.68685787573711
+   },
+   {
+    "condition": [
+     "E1",
+     "gpt-6.2-sol",
+     "L0",
+     16
+    ],
+    "development_bps": 3.040025898502975,
+    "window_bps": 3.6581783444922262
+   },
+   {
+    "condition": [
+     "E1",
+     "claude-sonnet-5-5",
+     "L0",
+     1
+    ],
+    "development_bps": 2.385607516915136,
+    "window_bps": 1.7682786158208625
+   },
+   {
+    "condition": [
+     "E1",
+     "claude-sonnet-5-5",
+     "L0",
+     2
+    ],
+    "development_bps": 3.270581257342963,
+    "window_bps": 1.7073054458293335
+   },
+   {
+    "condition": [
+     "E1",
+     "claude-sonnet-5-5",
+     "L0",
+     4
+    ],
+    "development_bps": 3.8115088579582497,
+    "window_bps": 2.162070873818866
+   },
+   {
+    "condition": [
+     "E1",
+     "claude-sonnet-5-5",
+     "L0",
+     8
+    ],
+    "development_bps": 4.468945367554257,
+    "window_bps": 1.9450708442619438
+   },
+   {
+    "condition": [
+     "E3",
+     "gpt-6.2-sol",
+     "L0",
+     1
+    ],
+    "development_bps": 3.5752987185773657,
+    "window_bps": 4.218978373200433
+   },
+   {
+    "condition": [
+     "E3",
+     "gpt-6.2-sol",
+     "L0",
+     4
+    ],
+    "development_bps": 3.8895372657371317,
+    "window_bps": 3.6593200928659644
+   },
+   {
+    "condition": [
+     "E3",
+     "gpt-6.2-sol",
+     "L2",
+     4
+    ],
+    "development_bps": 3.348527733734883,
+    "window_bps": 3.483813174762134
+   },
+   {
+    "condition": [
+     "E3b",
+     "gpt-6.2-sol",
+     "L0",
+     1
+    ],
+    "development_bps": 3.463087121510548,
+    "window_bps": 3.020531181042663
+   },
+   {
+    "condition": [
+     "E3b",
+     "gpt-6.2-sol",
+     "L0",
+     2
+    ],
+    "development_bps": 2.998371571456415,
+    "window_bps": 3.820092082271648
+   },
+   {
+    "condition": [
+     "anchor2a",
+     "gpt-6.2-sol",
+     "L2",
+     4
+    ],
+    "development_bps": 3.8843857431193545,
+    "window_bps": 1.7016624270509968
+   },
+   {
+    "condition": [
+     "S6a",
+     "gpt-6.2-sol",
+     "L0",
+     4
+    ],
+    "development_bps": 5.580836752479193,
+    "window_bps": 4.85661275169419
+   },
+   {
+    "condition": [
+     "S6a",
+     "gpt-6.2-sol",
+     "L2",
+     4
+    ],
+    "development_bps": 6.7073122630518665,
+    "window_bps": 3.612649571884174
+   },
+   {
+    "condition": [
+     "S5",
+     "gpt-6.2-sol",
+     "L3",
+     4
+    ],
+    "development_bps": 4.919032170340219,
+    "window_bps": 4.704154343205777
+   },
+   {
+    "condition": [
+     "S5c",
+     "gpt-6.2-sol",
+     "L3R",
+     4
+    ],
+    "development_bps": 4.4934877767038515,
+    "window_bps": 2.9427965222042616
+   },
+   {
+    "condition": [
+     "S5",
+     "gpt-6.2-sol",
+     "L4",
+     4
+    ],
+    "development_bps": 4.5755071306677255,
+    "window_bps": 4.632147346128159
+   },
+   {
+    "condition": [
+     "S5",
+     "gpt-6.2-sol",
+     "L5",
+     4
+    ],
+    "development_bps": 2.091589356766223,
+    "window_bps": 2.454536970668199
+   },
+   {
+    "condition": [
+     "S5c",
+     "gpt-6.2-sol",
+     "L5v2",
+     4
+    ],
+    "development_bps": 2.4436921911408596,
+    "window_bps": 1.8136456000287158
+   },
+   {
+    "condition": [
+     "S7",
+     "mixed:gpt-6.2-sol+claude-opus-5-5",
+     "L3",
+     4
+    ],
+    "development_bps": 5.475367468230049,
+    "window_bps": 3.063465878300275
+   },
+   {
+    "condition": [
+     "S7",
+     "claude-opus-5-5",
+     "L3",
+     4
+    ],
+    "development_bps": 4.787018362199801,
+    "window_bps": 3.4924751146884656
+   },
+   {
+    "condition": [
+     "E3",
+     "gpt-6.2-sol",
+     "L2",
+     1
+    ],
+    "development_bps": 3.6376376116653857,
+    "window_bps": 3.715249436007398
+   },
+   {
+    "condition": [
+     "E3",
+     "gpt-6.2-sol",
+     "L1",
+     1
+    ],
+    "development_bps": 3.1906519286974633,
+    "window_bps": 2.3735319291237014
+   },
+   {
+    "condition": [
+     "E3",
+     "gpt-6.2-sol",
+     "L0",
+     2
+    ],
+    "development_bps": 4.052537370067055,
+    "window_bps": 3.76266271255462
+   },
+   {
+    "condition": [
+     "E3",
+     "gpt-6.2-sol",
+     "L2",
+     2
+    ],
+    "development_bps": 3.476119904808618,
+    "window_bps": 3.347486625243061
+   },
+   {
+    "condition": [
+     "E3",
+     "gpt-6.2-sol",
+     "L1",
+     2
+    ],
+    "development_bps": 3.8152241722380156,
+    "window_bps": 3.720698476681914
+   },
+   {
+    "condition": [
+     "E3",
+     "gpt-6.2-sol",
+     "L1",
+     4
+    ],
+    "development_bps": 4.059355805311979,
+    "window_bps": 3.363845964619634
+   }
+  ]
+ },
+ "rules_under_nomination_greedy": {
+  "signal": {
+   "outcome": "support",
+   "mean_bps": 3.065514459736285,
+   "t": 4.231578192407588,
+   "parts_bps": [
+    2.2085127125877957,
+    1.1598127146710746,
+    5.869027558957056
+   ]
+  },
+  "beats_ten_factors": {
+   "outcome": "undecided",
+   "t": 0.7669184882550252,
+   "conditions_above": 0.7058823529411765,
+   "rank_ic_difference": -0.002565504613377692,
+   "agents_bps": 3.0655144597362853,
+   "reference_bps": 4.41577769141782
+  },
+  "beats_brute_32": {
+   "outcome": "undecided",
+   "t": -0.36206511364881544,
+   "conditions_above": 0.38235294117647056,
+   "rank_ic_difference": 0.009634606148246239,
+   "agents_bps": 3.0655144597362853,
+   "reference_bps": 5.217937160396849
+  },
+  "four_beat_one": {
+   "outcome": "support",
+   "pairs": 18,
+   "pairs_up": 13,
+   "difference_bps": 1.0289139130696143,
+   "t": 1.8513946580654808,
+   "rank_ic_difference": 0.004396234452482962
+  },
+  "ranking": {
+   "outcome": "support",
+   "spearman": 0.5052711993888465,
+   "conditions": 34
+  },
+  "ledger_l2": {
+   "outcome": "undecided",
+   "pairs": 3,
+   "pairs_up": 2,
+   "difference_bps": 1.0447067656152669,
+   "t": 1.0325805954057445,
+   "rank_ic_difference": 0.026356474123843343
+  },
+  "ledger_l0": {
+   "outcome": "undecided",
+   "pairs": 3,
+   "pairs_up": 1,
+   "difference_bps": 0.02406416999711447,
+   "t": 0.03195211628140816,
+   "rank_ic_difference": 0.011170845128739929
+  },
+  "roles": {
+   "outcome": "undecided",
+   "pairs": 3,
+   "pairs_up": 1,
+   "difference_bps": -3.0626327174157364,
+   "t": -0.9081482476917596,
+   "rank_ic_difference": -0.04771030953076697
+  }
+ },
+ "beliefs": [
+  {
+   "id": "more-agents-4v1",
+   "belief_zh": "\u540c\u6837\u7684\u603b token\uff0c4 \u4e2a agent \u6bd4 1 \u4e2a\u5f3a",
+   "belief_en": "four agents beat one at equal tokens",
+   "seen_on_development": true,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 9,
+   "benefit": -0.0614755725380748,
+   "error": 1.0233080706565034,
+   "at_least": -1.9914345937962403,
+   "at_most": 1.8684834487200905,
+   "pairs_up": 5,
+   "per_pair": [
+    0.0462,
+    -0.9298,
+    -0.7325,
+    -1.4402,
+    -0.5128,
+    0.0449,
+    0.7785,
+    1.2675,
+    0.9249
+   ],
+   "quantile": 1.886,
+   "label": "unclear",
+   "control_level": 3.4351682648951036,
+   "under_other_selection": {
+    "pairs": 9,
+    "benefit": -0.7444720475460177,
+    "error": 1.0233080706565034,
+    "at_least": -2.674431068804183,
+    "at_most": 1.1854869737121478,
+    "pairs_up": 4,
+    "per_pair": [
+     0.7884,
+     -1.1837,
+     -1.1509,
+     -2.7433,
+     -3.536,
+     0.3481,
+     0.3936,
+     -1.0784,
+     1.4619
+    ],
+    "quantile": 1.886,
+    "label": "unclear"
+   },
+   "lean": null
+  },
+  {
+   "id": "more-agents-2v1",
+   "belief_zh": "\u540c\u6837\u7684\u603b token\uff0c2 \u4e2a agent \u6bd4 1 \u4e2a\u5f3a",
+   "belief_en": "two agents beat one at equal tokens",
+   "seen_on_development": true,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 9,
+   "benefit": 0.1751143399314281,
+   "error": 0.885938486532636,
+   "at_least": -1.4957656456691233,
+   "at_most": 1.8459943255319795,
+   "pairs_up": 4,
+   "per_pair": [
+    1.7301,
+    -1.339,
+    -1.7533,
+    -0.4882,
+    -0.1687,
+    -0.4464,
+    2.2894,
+    0.7188,
+    1.0333
+   ],
+   "quantile": 1.886,
+   "label": "unclear",
+   "control_level": 3.4351682648951036,
+   "under_other_selection": {
+    "pairs": 9,
+    "benefit": -0.06669252353674793,
+    "error": 0.885938486532636,
+    "at_least": -1.7375725091372993,
+    "at_most": 1.6041874620638035,
+    "pairs_up": 3,
+    "per_pair": [
+     3.2704,
+     -0.9634,
+     -0.6122,
+     -4.0651,
+     -1.2054,
+     -0.1065,
+     1.4513,
+     -0.3125,
+     1.9432
+    ],
+    "quantile": 1.886,
+    "label": "unclear"
+   },
+   "lean": null
+  },
+  {
+   "id": "shared-library",
+   "belief_zh": "\u8ba9 agent \u770b\u5230\u5168\u961f\u7684\u56e0\u5b50\u5e93\u66f4\u597d",
+   "belief_en": "seeing the team's factor library helps",
+   "seen_on_development": true,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 9,
+   "benefit": -0.7331026287677042,
+   "error": 0.7078301768362363,
+   "at_least": -1.7219413858079262,
+   "at_most": 0.2557361282725179,
+   "pairs_up": 3,
+   "per_pair": [
+    -1.732,
+    -1.4459,
+    -2.3517,
+    -1.1726,
+    0.6118,
+    0.4349,
+    -0.9996,
+    0.7514,
+    -0.6942
+   ],
+   "quantile": 1.397,
+   "label": "no_worthwhile_benefit",
+   "control_level": 3.885794752242788,
+   "under_other_selection": {
+    "pairs": 9,
+    "benefit": -0.1345217704986389,
+    "error": 0.7078301768362363,
+    "at_least": -1.123360527538861,
+    "at_most": 0.8543169865415832,
+    "pairs_up": 3,
+    "per_pair": [
+     -0.2131,
+     -0.233,
+     -1.1943,
+     -2.0322,
+     0.418,
+     1.361,
+     -0.6079,
+     -0.1277,
+     1.4185
+    ],
+    "quantile": 1.397,
+    "label": "no_worthwhile_benefit"
+   },
+   "lean": null
+  },
+  {
+   "id": "message-board",
+   "belief_zh": "\u8ba9 agent \u5728\u7559\u8a00\u677f\u4e0a\u4ea4\u6d41\u66f4\u597d",
+   "belief_en": "a message board helps",
+   "seen_on_development": true,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 9,
+   "benefit": -0.5051380658819937,
+   "error": 0.6403885441390625,
+   "at_least": -1.399760862044264,
+   "at_most": 0.38948473028027664,
+   "pairs_up": 2,
+   "per_pair": [
+    0.7413,
+    -0.4618,
+    -1.7839,
+    -1.4769,
+    0.7084,
+    -0.4771,
+    -0.7451,
+    -0.0448,
+    -1.0065
+   ],
+   "quantile": 1.397,
+   "label": "no_worthwhile_benefit",
+   "control_level": 3.885794752242788,
+   "under_other_selection": {
+    "pairs": 9,
+    "benefit": -0.9139460514605591,
+    "error": 0.7399580584254151,
+    "at_least": -1.947667459080864,
+    "at_most": 0.11977535615974588,
+    "pairs_up": 4,
+    "per_pair": [
+     1.422,
+     0.8962,
+     -1.2411,
+     -5.9134,
+     0.6542,
+     -0.7354,
+     -2.1097,
+     -1.4561,
+     0.2578
+    ],
+    "quantile": 1.397,
+    "label": "no_worthwhile_benefit"
+   },
+   "lean": null
+  },
+  {
+   "id": "sharing-step5",
+   "belief_zh": "\u8ba9 agent \u4ea4\u6d41\u66f4\u597d\uff08\u7b2c 5 \u6b65\u7684\u8bbe\u7f6e\uff09",
+   "belief_en": "sharing helps, at step 5's settings",
+   "seen_on_development": false,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 3,
+   "benefit": -1.243963179810016,
+   "error": 1.6168981669055542,
+   "at_least": -4.293433122593891,
+   "at_most": 1.8055067629738593,
+   "pairs_up": 1,
+   "per_pair": [
+    -2.3448,
+    1.8054,
+    -3.1924
+   ],
+   "quantile": 1.886,
+   "label": "unclear",
+   "control_level": 4.85661275169419,
+   "under_other_selection": {
+    "pairs": 3,
+    "benefit": -1.0206425956181524,
+    "error": 1.6983722755369983,
+    "at_least": -4.223772707280931,
+    "at_most": 2.1824875160446267,
+    "pairs_up": 1,
+    "per_pair": [
+     -2.7362,
+     2.2845,
+     -2.6103
+    ],
+    "quantile": 1.886,
+    "label": "unclear"
+   },
+   "lean": null
+  },
+  {
+   "id": "trial-ledger",
+   "belief_zh": "\u8bb0\u5f55\u6bcf\u6b21\u5931\u8d25\u3001\u62e6\u4f4f\u91cd\u590d\u56e0\u5b50\u66f4\u597d",
+   "belief_en": "a record of failures and a novelty gate help",
+   "seen_on_development": false,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 3,
+   "benefit": 1.091504771321603,
+   "error": 1.3188548171439174,
+   "at_least": -1.3958554138118249,
+   "at_most": 3.578864956455031,
+   "pairs_up": 3,
+   "per_pair": [
+    2.2896,
+    0.7498,
+    0.2351
+   ],
+   "quantile": 1.886,
+   "label": "unclear",
+   "control_level": 3.6126495718841745,
+   "under_other_selection": {
+    "pairs": 3,
+    "benefit": 1.0447067656152667,
+    "error": 1.3188548171439174,
+    "at_least": -1.4426534195181613,
+    "at_most": 3.5320669507486944,
+    "pairs_up": 2,
+    "per_pair": [
+     2.2584,
+     -0.15,
+     1.0257
+    ],
+    "quantile": 1.886,
+    "label": "unclear"
+   },
+   "lean": null
+  },
+  {
+   "id": "collaboration-vs-alone",
+   "belief_zh": "\u5e26\u8d26\u672c\u7684\u534f\u4f5c\u8d62\u8fc7\u5404\u5e72\u5404\u7684",
+   "belief_en": "ledger collaboration beats working alone",
+   "seen_on_development": false,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 3,
+   "benefit": -0.15245840848841277,
+   "error": 1.3525528201343076,
+   "at_least": -2.7033730272617165,
+   "at_most": 2.398456210284891,
+   "pairs_up": 1,
+   "per_pair": [
+    -0.0552,
+    -2.4427,
+    2.0405
+   ],
+   "quantile": 1.886,
+   "label": "unclear",
+   "control_level": 4.85661275169419,
+   "under_other_selection": {
+    "pairs": 3,
+    "benefit": 0.02406416999711425,
+    "error": 1.8127213724260869,
+    "at_least": -3.3947283383984854,
+    "at_most": 3.442856678392714,
+    "pairs_up": 1,
+    "per_pair": [
+     -0.4778,
+     -2.7603,
+     3.3102
+    ],
+    "quantile": 1.886,
+    "label": "unclear"
+   },
+   "lean": null
+  },
+  {
+   "id": "critic",
+   "belief_zh": "\u52a0\u4e00\u4e2a\u4e13\u804c\u5ba1\u67e5\u5458\u66f4\u597d",
+   "belief_en": "a dedicated critic helps",
+   "seen_on_development": true,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 3,
+   "benefit": -0.07200699707761826,
+   "error": 1.0428417574413826,
+   "at_least": -2.0388065516120655,
+   "at_most": 1.8947925574568292,
+   "pairs_up": 2,
+   "per_pair": [
+    0.1057,
+    -0.6189,
+    0.2971
+   ],
+   "quantile": 1.886,
+   "label": "unclear",
+   "control_level": 4.704154343205777,
+   "under_other_selection": {
+    "pairs": 3,
+    "benefit": -0.39674574651928723,
+    "error": 1.0428417574413826,
+    "at_least": -2.3635453010537346,
+    "at_most": 1.5700538080151603,
+    "pairs_up": 1,
+    "per_pair": [
+     -0.4843,
+     -1.1535,
+     0.4475
+    ],
+    "quantile": 1.886,
+    "label": "unclear"
+   },
+   "lean": null
+  },
+  {
+   "id": "reading-papers",
+   "belief_zh": "\u7ed9\u7814\u7a76\u5458\u4e00\u5305\u8bba\u6587\u66f4\u597d",
+   "belief_en": "giving researchers papers to read helps",
+   "seen_on_development": true,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 3,
+   "benefit": -1.761357821001515,
+   "error": 1.262388932239136,
+   "at_least": -4.142223347204525,
+   "at_most": 0.619507705201495,
+   "pairs_up": 1,
+   "per_pair": [
+    0.4025,
+    -2.4079,
+    -3.2787
+   ],
+   "quantile": 1.886,
+   "label": "no_worthwhile_benefit",
+   "control_level": 4.704154343205777,
+   "under_other_selection": {
+    "pairs": 3,
+    "benefit": -3.2595832010003263,
+    "error": 1.352126060798652,
+    "at_least": -5.809692951666584,
+    "at_most": -0.7094734503340687,
+    "pairs_up": 0,
+    "per_pair": [
+     -0.6916,
+     -4.2565,
+     -4.8306
+    ],
+    "quantile": 1.886,
+    "label": "hurts"
+   },
+   "lean": null
+  },
+  {
+   "id": "roles",
+   "belief_zh": "\u5206\u5de5\u6210\u7ec4\u957f\u548c\u5de5\u7a0b\u5e08\uff0c\u6bd4\u540c\u6837\u6709\u8bba\u6587\u7684\u81ea\u7531\u7814\u7a76\u5458\u5f3a",
+   "belief_en": "splitting roles into a lead and engineers beats free researchers with the same papers",
+   "seen_on_development": true,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 3,
+   "benefit": -1.129150922175546,
+   "error": 3.293858458698921,
+   "at_least": -7.3413679752817105,
+   "at_most": 5.083066130930619,
+   "pairs_up": 1,
+   "per_pair": [
+    -5.9939,
+    -0.9572,
+    3.5637
+   ],
+   "quantile": 1.886,
+   "label": "unclear",
+   "control_level": 2.942796522204262,
+   "under_other_selection": {
+    "pairs": 3,
+    "benefit": 0.19695048358458944,
+    "error": 3.293858458698921,
+    "at_least": -6.015266569521575,
+    "at_most": 6.409167536690754,
+    "pairs_up": 2,
+    "per_pair": [
+     -4.8687,
+     0.0263,
+     5.4332
+    ],
+    "quantile": 1.886,
+    "label": "unclear"
+   },
+   "lean": null,
+   "note": "Bundles the lead seat with the card rules that restrict engineers. The arm that separates them (a lead with free engineers) has not been run."
+  },
+  {
+   "id": "more-tokens",
+   "belief_zh": "\u4eba\u6570\u4e0d\u53d8\u65f6\uff0c\u591a\u7ed9 token \u66f4\u597d",
+   "belief_en": "more tokens help at a fixed team size",
+   "seen_on_development": false,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 6,
+   "benefit": 0.5693814393972598,
+   "error": 0.7319600079206898,
+   "at_least": -0.8110951355411611,
+   "at_most": 1.9498580143356807,
+   "pairs_up": 4,
+   "per_pair": [
+    -0.3156,
+    2.5024,
+    1.4018,
+    0.5907,
+    0.4196,
+    -1.1825
+   ],
+   "quantile": 1.886,
+   "label": "unclear",
+   "control_level": 3.4203116316571562,
+   "under_other_selection": {
+    "pairs": 6,
+    "benefit": 0.6245934222605153,
+    "error": 0.7319600079206898,
+    "at_least": -0.7558831526779056,
+    "at_most": 2.005069997198936,
+    "pairs_up": 5,
+    "per_pair": [
+     -0.624,
+     0.1754,
+     0.6092,
+     1.5398,
+     0.888,
+     1.1592
+    ],
+    "quantile": 1.886,
+    "label": "unclear"
+   },
+   "lean": null,
+   "note": "The 7.2M arm (step 6c) has not run yet."
+  },
+  {
+   "id": "assigned-directions",
+   "belief_zh": "\u7ed9\u6bcf\u4e2a agent \u5206\u914d\u4e00\u4e2a\u7814\u7a76\u65b9\u5411\u66f4\u597d",
+   "belief_en": "assigning each agent a research direction helps",
+   "seen_on_development": false,
+   "kind": "belief",
+   "pairs": 0,
+   "label": "unclear",
+   "lean": null,
+   "reason": "cells missing"
+  },
+  {
+   "id": "mixed-vs-gpt",
+   "belief_zh": "\u4e24\u79cd\u6a21\u578b\u5404\u5360\u4e00\u534a\u7684\u6df7\u5408\u7ec4\uff0c\u6bd4\u5168\u7528 GPT \u7684\u7ec4\u5f3a",
+   "belief_en": "a team of two models beats the same team on GPT alone",
+   "seen_on_development": false,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 3,
+   "benefit": -1.6406884649055016,
+   "error": 1.606560974586015,
+   "at_least": -4.670662462974725,
+   "at_most": 1.3892855331637226,
+   "pairs_up": 1,
+   "per_pair": [
+    -0.2408,
+    -4.7525,
+    0.0712
+   ],
+   "quantile": 1.886,
+   "label": "unclear",
+   "control_level": 4.704154343205777,
+   "under_other_selection": {
+    "pairs": 3,
+    "benefit": -1.5938256451509691,
+    "error": 1.9432822438546489,
+    "at_least": -5.258855957060836,
+    "at_most": 2.0712046667588986,
+    "pairs_up": 2,
+    "per_pair": [
+     0.2299,
+     -5.4002,
+     0.3888
+    ],
+    "quantile": 1.886,
+    "label": "unclear"
+   },
+   "lean": "down",
+   "note": "Added 2026-12-03, before any step 7 cell ran. The GPT cells are step 5's, run on 2026-11-28. A mixed team that wins may win by its variety or by its stronger model; this contrast does not tell the two apart."
+  },
+  {
+   "id": "mixed-vs-opus",
+   "belief_zh": "\u4e24\u79cd\u6a21\u578b\u5404\u5360\u4e00\u534a\u7684\u6df7\u5408\u7ec4\uff0c\u6bd4\u5168\u7528 Opus \u7684\u7ec4\u5f3a",
+   "belief_en": "a team of two models beats the same team on Opus alone",
+   "seen_on_development": false,
+   "kind": "belief",
+   "days": 64,
+   "pairs": 3,
+   "benefit": -0.4290092363881901,
+   "error": 1.3933520619624442,
+   "at_least": -3.0568712252493597,
+   "at_most": 2.1988527524729795,
+   "pairs_up": 2,
+   "per_pair": [
+    0.6496,
+    -3.164,
+    1.2273
+   ],
+   "quantile": 1.886,
+   "label": "unclear",
+   "control_level": 3.4924751146884656,
+   "under_other_selection": {
+    "pairs": 3,
+    "benefit": -0.21002244239498266,
+    "error": 1.3933520619624442,
+    "at_least": -2.8378844312561524,
+    "at_most": 2.417839546466187,
+    "pairs_up": 2,
+    "per_pair": [
+     1.0892,
+     -2.9466,
+     1.2273
+    ],
+    "quantile": 1.886,
+    "label": "unclear"
+   },
+   "lean": null,
+   "note": "Added 2026-12-03, before any step 7 cell ran. Both arms take turns in step 7, seed by seed. The same limit as mixed-vs-gpt."
+  },
+  {
+   "id": "control-positive",
+   "belief_zh": "\u5bf9\u7167\uff1a\u6bcf\u4eba\u9884\u7b97\u56fa\u5b9a\uff0c4 \u4eba\u6bd4 1 \u4eba\u591a\u7528 3 \u5230 4 \u500d token\uff08\u5e94\u5224\u6709\u7528\uff09",
+   "belief_en": "check: four agents with four budgets against one (must read helps)",
+   "seen_on_development": true,
+   "kind": "check",
+   "days": 64,
+   "pairs": 18,
+   "benefit": 1.0289139130696143,
+   "error": 0.6841573612204322,
+   "at_least": 0.1114588916730147,
+   "at_most": 1.9463689344662138,
+   "pairs_up": 13,
+   "per_pair": [
+    1.9331,
+    2.6706,
+    -1.2877,
+    3.2438,
+    3.9072,
+    1.8136,
+    -4.2363,
+    -0.3554,
+    -2.0264,
+    0.459,
+    0.6335,
+    1.1717,
+    0.9327,
+    1.6893,
+    -1.009,
+    2.7368,
+    3.8598,
+    2.3842
+   ],
+   "quantile": 1.341,
+   "label": "helps",
+   "control_level": 1.7667799819974255,
+   "under_other_selection": {
+    "pairs": 18,
+    "benefit": 1.0289139130696143,
+    "error": 0.6841573612204322,
+    "at_least": 0.1114588916730147,
+    "at_most": 1.9463689344662138,
+    "pairs_up": 13,
+    "per_pair": [
+     1.9331,
+     2.6706,
+     -1.2877,
+     3.2438,
+     3.9072,
+     1.8136,
+     -4.2363,
+     -0.3554,
+     -2.0264,
+     0.459,
+     0.6335,
+     1.1717,
+     0.9327,
+     1.6893,
+     -1.009,
+     2.7368,
+     3.8598,
+     2.3842
+    ],
+    "quantile": 1.341,
+    "label": "helps"
+   },
+   "lean": null,
+   "check_passes": true
+  },
+  {
+   "id": "control-rerun",
+   "belief_zh": "\u5bf9\u7167\uff1a\u540c\u4e00\u8bbe\u8ba1\u539f\u6837\u91cd\u8dd1\uff08\u4e0d\u5e94\u5224\u6709\u7528\uff09",
+   "belief_en": "check: the same design rerun (must not read helps)",
+   "seen_on_development": true,
+   "kind": "check",
+   "days": 64,
+   "pairs": 3,
+   "benefit": 0.8091583538604256,
+   "error": 1.7153278826872522,
+   "at_least": -2.425950032887732,
+   "at_most": 4.044266740608583,
+   "pairs_up": 1,
+   "per_pair": [
+    4.15,
+    -0.8683,
+    -0.8542
+   ],
+   "quantile": 1.886,
+   "label": "unclear",
+   "control_level": 3.079233997831922,
+   "under_other_selection": {
+    "pairs": 3,
+    "benefit": 2.2592477397309176,
+    "error": 1.3891059071279344,
+    "at_least": -0.3606060011123664,
+    "at_most": 4.879101480574201,
+    "pairs_up": 3,
+    "per_pair": [
+     3.6601,
+     2.0633,
+     1.0543
+    ],
+    "quantile": 1.886,
+    "label": "unclear"
+   },
+   "lean": null,
+   "check_passes": true
+  },
+  {
+   "id": "control-rerun-2",
+   "belief_zh": "\u5bf9\u7167\uff1a\u540c\u4e00\u8bbe\u8ba1\u7b2c\u4e8c\u6b21\u539f\u6837\u91cd\u8dd1\uff08\u7b2c 6d \u6b65 A \u8f6e\u5bf9 E3\uff0c\u4e0d\u5e94\u5224\u6709\u7528\uff09",
+   "belief_en": "check: the same design rerun a second time, step 6d's round A against E3 (must not read helps)",
+   "seen_on_development": false,
+   "kind": "check",
+   "days": 64,
+   "pairs": 3,
+   "benefit": -1.377571570780925,
+   "error": 1.1785622110699252,
+   "at_least": -3.6003399008588035,
+   "at_most": 0.8451967592969536,
+   "pairs_up": 1,
+   "per_pair": [
+    -1.6949,
+    0.0012,
+    -2.439
+   ],
+   "quantile": 1.886,
+   "label": "unclear",
+   "control_level": 3.079233997831922,
+   "under_other_selection": {
+    "pairs": 3,
+    "benefit": -0.4195344556747174,
+    "error": 1.390332911162848,
+    "at_least": -3.0417023261278486,
+    "at_most": 2.2026334147784135,
+    "pairs_up": 1,
+    "per_pair": [
+     -0.9211,
+     2.1015,
+     -2.439
+    ],
+    "quantile": 1.886,
+    "label": "unclear"
+   },
+   "lean": "down",
+   "note": "Added 2026-12-08, before any step 6d cell ran (EXPERIMENT-STEPS.md, 6d).",
+   "check_passes": true
+  }
+ ],
+ "belief_settings": {
+  "version": 4,
+  "lean_errors": 1.0,
+  "lean_share": 0.6666666666666666,
+  "sd_pair": 0.87,
+  "sd_shared": 0.39,
+  "sd_cell": 0.34,
+  "delta": 0.5,
+  "delta_held_out": 1.0,
+  "level": 0.9,
+  "block": 5
+ },
+ "conclusions": [
+  {
+   "id": "more-agents-4v1",
+   "belief_en": "four agents beat one at equal tokens",
+   "belief_zh": "\u540c\u6837\u7684\u603b token\uff0c4 \u4e2a agent \u6bd4 1 \u4e2a\u5f3a",
+   "seen": true,
+   "development": "unclear",
+   "development_lean": null,
+   "window": "unclear",
+   "window_lean": null,
+   "together": "unclear"
+  },
+  {
+   "id": "more-agents-2v1",
+   "belief_en": "two agents beat one at equal tokens",
+   "belief_zh": "\u540c\u6837\u7684\u603b token\uff0c2 \u4e2a agent \u6bd4 1 \u4e2a\u5f3a",
+   "seen": true,
+   "development": "unclear",
+   "development_lean": null,
+   "window": "unclear",
+   "window_lean": null,
+   "together": "unclear"
+  },
+  {
+   "id": "shared-library",
+   "belief_en": "seeing the team's factor library helps",
+   "belief_zh": "\u8ba9 agent \u770b\u5230\u5168\u961f\u7684\u56e0\u5b50\u5e93\u66f4\u597d",
+   "seen": true,
+   "development": "unclear",
+   "development_lean": null,
+   "window": "no_worthwhile_benefit",
+   "window_lean": null,
+   "together": "not_worth_it: held_out_only"
+  },
+  {
+   "id": "message-board",
+   "belief_en": "a message board helps",
+   "belief_zh": "\u8ba9 agent \u5728\u7559\u8a00\u677f\u4e0a\u4ea4\u6d41\u66f4\u597d",
+   "seen": true,
+   "development": "no_worthwhile_benefit",
+   "development_lean": null,
+   "window": "no_worthwhile_benefit",
+   "window_lean": null,
+   "together": "not_worth_it: both"
+  },
+  {
+   "id": "sharing-step5",
+   "belief_en": "sharing helps, at step 5's settings",
+   "belief_zh": "\u8ba9 agent \u4ea4\u6d41\u66f4\u597d\uff08\u7b2c 5 \u6b65\u7684\u8bbe\u7f6e\uff09",
+   "seen": false,
+   "development": "unclear",
+   "development_lean": "up",
+   "window": "unclear",
+   "window_lean": null,
+   "together": "leans_useful: development_only"
+  },
+  {
+   "id": "trial-ledger",
+   "belief_en": "a record of failures and a novelty gate help",
+   "belief_zh": "\u8bb0\u5f55\u6bcf\u6b21\u5931\u8d25\u3001\u62e6\u4f4f\u91cd\u590d\u56e0\u5b50\u66f4\u597d",
+   "seen": false,
+   "development": "no_worthwhile_benefit",
+   "development_lean": null,
+   "window": "unclear",
+   "window_lean": null,
+   "together": "not_worth_it: development_only"
+  },
+  {
+   "id": "collaboration-vs-alone",
+   "belief_en": "ledger collaboration beats working alone",
+   "belief_zh": "\u5e26\u8d26\u672c\u7684\u534f\u4f5c\u8d62\u8fc7\u5404\u5e72\u5404\u7684",
+   "seen": false,
+   "development": "unclear",
+   "development_lean": "down",
+   "window": "unclear",
+   "window_lean": null,
+   "together": "leans_against: development_only"
+  },
+  {
+   "id": "critic",
+   "belief_en": "a dedicated critic helps",
+   "belief_zh": "\u52a0\u4e00\u4e2a\u4e13\u804c\u5ba1\u67e5\u5458\u66f4\u597d",
+   "seen": true,
+   "development": "unclear",
+   "development_lean": null,
+   "window": "unclear",
+   "window_lean": null,
+   "together": "unclear"
+  },
+  {
+   "id": "reading-papers",
+   "belief_en": "giving researchers papers to read helps",
+   "belief_zh": "\u7ed9\u7814\u7a76\u5458\u4e00\u5305\u8bba\u6587\u66f4\u597d",
+   "seen": true,
+   "development": "unclear",
+   "development_lean": null,
+   "window": "no_worthwhile_benefit",
+   "window_lean": null,
+   "together": "not_worth_it: held_out_only"
+  },
+  {
+   "id": "roles",
+   "belief_en": "splitting roles into a lead and engineers beats free researchers with the same papers",
+   "belief_zh": "\u5206\u5de5\u6210\u7ec4\u957f\u548c\u5de5\u7a0b\u5e08\uff0c\u6bd4\u540c\u6837\u6709\u8bba\u6587\u7684\u81ea\u7531\u7814\u7a76\u5458\u5f3a",
+   "seen": true,
+   "development": "hurts",
+   "development_lean": null,
+   "window": "unclear",
+   "window_lean": null,
+   "together": "not_worth_it: development_only"
+  },
+  {
+   "id": "more-tokens",
+   "belief_en": "more tokens help at a fixed team size",
+   "belief_zh": "\u4eba\u6570\u4e0d\u53d8\u65f6\uff0c\u591a\u7ed9 token \u66f4\u597d",
+   "seen": false,
+   "development": "unclear",
+   "development_lean": "up",
+   "window": "unclear",
+   "window_lean": null,
+   "together": "leans_useful: development_only"
+  },
+  {
+   "id": "assigned-directions",
+   "belief_en": "assigning each agent a research direction helps",
+   "belief_zh": "\u7ed9\u6bcf\u4e2a agent \u5206\u914d\u4e00\u4e2a\u7814\u7a76\u65b9\u5411\u66f4\u597d",
+   "seen": false,
+   "development": "unclear",
+   "development_lean": null,
+   "window": "unclear",
+   "window_lean": null,
+   "together": "unclear"
+  },
+  {
+   "id": "mixed-vs-gpt",
+   "belief_en": "a team of two models beats the same team on GPT alone",
+   "belief_zh": "\u4e24\u79cd\u6a21\u578b\u5404\u5360\u4e00\u534a\u7684\u6df7\u5408\u7ec4\uff0c\u6bd4\u5168\u7528 GPT \u7684\u7ec4\u5f3a",
+   "seen": false,
+   "development": "unclear",
+   "development_lean": null,
+   "window": "unclear",
+   "window_lean": "down",
+   "together": "leans_against: held_out_only"
+  },
+  {
+   "id": "mixed-vs-opus",
+   "belief_en": "a team of two models beats the same team on Opus alone",
+   "belief_zh": "\u4e24\u79cd\u6a21\u578b\u5404\u5360\u4e00\u534a\u7684\u6df7\u5408\u7ec4\uff0c\u6bd4\u5168\u7528 Opus \u7684\u7ec4\u5f3a",
+   "seen": false,
+   "development": "unclear",
+   "development_lean": "up",
+   "window": "unclear",
+   "window_lean": null,
+   "together": "leans_useful: development_only"
+  }
+ ],
+ "ceiling": [
+  {
+   "set": "oracle",
+   "pnl_bps": 73.51962919575793,
+   "ic": 1.0,
+   "rank_ic": 1.0,
+   "share_of_oracle": 1.0
+  },
+  {
+   "set": "best condition on development: S6a gpt-6.2-sol L2 4",
+   "pnl_bps": 3.6126495718841745,
+   "ic": 0.023259654585971474,
+   "rank_ic": 0.024902830508460524,
+   "share_of_oracle": 0.04913857171756007
+  },
+  {
+   "set": "union-all",
+   "pnl_bps": 5.259987748054524,
+   "ic": 0.060205889555976985,
+   "rank_ic": 0.05386772056442212,
+   "share_of_oracle": 0.07154535197734681
+  },
+  {
+   "set": "union-32",
+   "pnl_bps": 5.708753765439052,
+   "ic": 0.05561967068473947,
+   "rank_ic": 0.048763983939720305,
+   "share_of_oracle": 0.07764938191185064
+  },
+  {
+   "set": "brute-all",
+   "pnl_bps": 2.774091222792334,
+   "ic": 0.021890930267419697,
+   "rank_ic": 0.02484530401340148,
+   "share_of_oracle": 0.03773266069400142
+  },
+  {
+   "set": "brute-32",
+   "pnl_bps": 5.217937160396849,
+   "ic": 0.04258652777998137,
+   "rank_ic": 0.025022160567074958,
+   "share_of_oracle": 0.07097338788941991
+  },
+  {
+   "set": "ten_factors",
+   "pnl_bps": 4.41577769141782,
+   "ic": 0.03336225283096453,
+   "rank_ic": 0.03722227132869889,
+   "share_of_oracle": 0.060062567503708385
+  },
+  {
+   "set": "zero",
+   "pnl_bps": 0.0,
+   "ic": null,
+   "rank_ic": 0.010039682184644889,
+   "share_of_oracle": 0.0
+  }
+ ],
+ "survival": [
+  {
+   "condition": [
+    "E1",
+    "gpt-6.2-sol",
+    "L0",
+    2
+   ],
+   "cells": 3,
+   "factors_per_cell": 40.0,
+   "kept_direction": 0.7786941353117823,
+   "mean_directed_rank_ic": 0.012528361981341926
+  },
+  {
+   "condition": [
+    "E1",
+    "gpt-6.2-sol",
+    "L0",
+    1
+   ],
+   "cells": 3,
+   "factors_per_cell": 21.333333333333332,
+   "kept_direction": 0.8728042328042328,
+   "mean_directed_rank_ic": 0.014342303593798908
+  },
+  {
+   "condition": [
+    "E1",
+    "gpt-6.2-sol",
+    "L0",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 54.0,
+   "kept_direction": 0.8270730706075534,
+   "mean_directed_rank_ic": 0.014347225456249488
+  },
+  {
+   "condition": [
+    "E1",
+    "gpt-6.2-sol",
+    "L0",
+    8
+   ],
+   "cells": 3,
+   "factors_per_cell": 94.33333333333333,
+   "kept_direction": 0.8360875005393278,
+   "mean_directed_rank_ic": 0.015968061330161622
+  },
+  {
+   "condition": [
+    "E1",
+    "claude-opus-5-5",
+    "L0",
+    1
+   ],
+   "cells": 3,
+   "factors_per_cell": 16.666666666666668,
+   "kept_direction": 0.9197780776728145,
+   "mean_directed_rank_ic": 0.01926023590757577
+  },
+  {
+   "condition": [
+    "E1",
+    "claude-opus-5-5",
+    "L0",
+    2
+   ],
+   "cells": 3,
+   "factors_per_cell": 21.333333333333332,
+   "kept_direction": 0.9234224598930482,
+   "mean_directed_rank_ic": 0.01913846683960989
+  },
+  {
+   "condition": [
+    "E1",
+    "claude-opus-5-5",
+    "L0",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 33.666666666666664,
+   "kept_direction": 0.8780051981806368,
+   "mean_directed_rank_ic": 0.018105718103837876
+  },
+  {
+   "condition": [
+    "E1",
+    "claude-opus-5-5",
+    "L0",
+    8
+   ],
+   "cells": 3,
+   "factors_per_cell": 57.0,
+   "kept_direction": 0.8597324414715719,
+   "mean_directed_rank_ic": 0.015542623622133605
+  },
+  {
+   "condition": [
+    "E1",
+    "gpt-6.2-sol",
+    "L0",
+    16
+   ],
+   "cells": 3,
+   "factors_per_cell": 183.0,
+   "kept_direction": 0.8447681529231236,
+   "mean_directed_rank_ic": 0.015514859504381912
+  },
+  {
+   "condition": [
+    "E1",
+    "claude-sonnet-5-5",
+    "L0",
+    1
+   ],
+   "cells": 3,
+   "factors_per_cell": 16.666666666666668,
+   "kept_direction": 0.9200435729847495,
+   "mean_directed_rank_ic": 0.01777313054794406
+  },
+  {
+   "condition": [
+    "E1",
+    "claude-sonnet-5-5",
+    "L0",
+    2
+   ],
+   "cells": 3,
+   "factors_per_cell": 27.333333333333332,
+   "kept_direction": 0.7993894993894995,
+   "mean_directed_rank_ic": 0.014014006275257321
+  },
+  {
+   "condition": [
+    "E1",
+    "claude-sonnet-5-5",
+    "L0",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 38.0,
+   "kept_direction": 0.7891514996778154,
+   "mean_directed_rank_ic": 0.014246832145037502
+  },
+  {
+   "condition": [
+    "E1",
+    "claude-sonnet-5-5",
+    "L0",
+    8
+   ],
+   "cells": 3,
+   "factors_per_cell": 66.66666666666667,
+   "kept_direction": 0.794890873015873,
+   "mean_directed_rank_ic": 0.01617619584592899
+  },
+  {
+   "condition": [
+    "E1r",
+    "gpt-6.2-sol",
+    "L0",
+    1
+   ],
+   "cells": 3,
+   "factors_per_cell": 20.666666666666668,
+   "kept_direction": 0.7745098039215687,
+   "mean_directed_rank_ic": 0.01012657210500466
+  },
+  {
+   "condition": [
+    "E1r",
+    "gpt-6.2-sol",
+    "L0",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 46.666666666666664,
+   "kept_direction": 0.8224325478983864,
+   "mean_directed_rank_ic": 0.013489039724863169
+  },
+  {
+   "condition": [
+    "E1r",
+    "claude-opus-5-5",
+    "L0",
+    1
+   ],
+   "cells": 3,
+   "factors_per_cell": 14.666666666666666,
+   "kept_direction": 0.8600517129928895,
+   "mean_directed_rank_ic": 0.015783686996856162
+  },
+  {
+   "condition": [
+    "E1r",
+    "claude-opus-5-5",
+    "L0",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 30.333333333333332,
+   "kept_direction": 0.8574314574314575,
+   "mean_directed_rank_ic": 0.016381798628750267
+  },
+  {
+   "condition": [
+    "E1r",
+    "claude-sonnet-5-5",
+    "L0",
+    1
+   ],
+   "cells": 3,
+   "factors_per_cell": 14.666666666666666,
+   "kept_direction": 0.7626050420168067,
+   "mean_directed_rank_ic": 0.007421067418306128
+  },
+  {
+   "condition": [
+    "E1r",
+    "claude-sonnet-5-5",
+    "L0",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 39.0,
+   "kept_direction": 0.7252111398452863,
+   "mean_directed_rank_ic": 0.010371185109967845
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L0",
+    1
+   ],
+   "cells": 3,
+   "factors_per_cell": 29.333333333333332,
+   "kept_direction": 0.8428571428571429,
+   "mean_directed_rank_ic": 0.014892595090617253
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L0",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 54.666666666666664,
+   "kept_direction": 0.8486772486772486,
+   "mean_directed_rank_ic": 0.01590072242536691
+  },
+  {
+   "condition": [
+    "anchor",
+    "gpt-6.2-sol",
+    "L0",
+    1
+   ],
+   "cells": 1,
+   "factors_per_cell": 29.0,
+   "kept_direction": 0.7586206896551724,
+   "mean_directed_rank_ic": 0.01557814204179584
+  },
+  {
+   "condition": [
+    "anchor",
+    "gpt-6.2-sol",
+    "L0",
+    4
+   ],
+   "cells": 1,
+   "factors_per_cell": 59.0,
+   "kept_direction": 0.8305084745762712,
+   "mean_directed_rank_ic": 0.0139385394660606
+  },
+  {
+   "condition": [
+    "anchor",
+    "gpt-6.2-sol",
+    "L2",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 41.0,
+   "kept_direction": 0.8456561014885512,
+   "mean_directed_rank_ic": 0.01768130427822173
+  },
+  {
+   "condition": [
+    "E3b",
+    "gpt-6.2-sol",
+    "L0",
+    1
+   ],
+   "cells": 3,
+   "factors_per_cell": 16.0,
+   "kept_direction": 0.8404761904761905,
+   "mean_directed_rank_ic": 0.020471534409893338
+  },
+  {
+   "condition": [
+    "E3b",
+    "gpt-6.2-sol",
+    "L0",
+    2
+   ],
+   "cells": 3,
+   "factors_per_cell": 18.666666666666668,
+   "kept_direction": 0.8654092071611252,
+   "mean_directed_rank_ic": 0.017226191720557532
+  },
+  {
+   "condition": [
+    "anchor2a",
+    "gpt-6.2-sol",
+    "L2",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 48.333333333333336,
+   "kept_direction": 0.8404196019829694,
+   "mean_directed_rank_ic": 0.017028676355391015
+  },
+  {
+   "condition": [
+    "S6a",
+    "gpt-6.2-sol",
+    "L0",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 205.33333333333334,
+   "kept_direction": 0.879855273619437,
+   "mean_directed_rank_ic": 0.02176303216913793
+  },
+  {
+   "condition": [
+    "S6a",
+    "gpt-6.2-sol",
+    "L2",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 215.33333333333334,
+   "kept_direction": 0.9350902167613758,
+   "mean_directed_rank_ic": 0.021230346412696915
+  },
+  {
+   "condition": [
+    "S5",
+    "gpt-6.2-sol",
+    "L3",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 206.0,
+   "kept_direction": 0.8856071929704101,
+   "mean_directed_rank_ic": 0.019778739084981425
+  },
+  {
+   "condition": [
+    "S5c",
+    "gpt-6.2-sol",
+    "L3R",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 196.0,
+   "kept_direction": 0.8995039519256598,
+   "mean_directed_rank_ic": 0.017333654912379936
+  },
+  {
+   "condition": [
+    "S5",
+    "gpt-6.2-sol",
+    "L4",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 113.0,
+   "kept_direction": 0.8077662719764165,
+   "mean_directed_rank_ic": 0.014172398774771682
+  },
+  {
+   "condition": [
+    "S5",
+    "gpt-6.2-sol",
+    "L5",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 13.0,
+   "kept_direction": 0.7402319902319903,
+   "mean_directed_rank_ic": 0.007330369687376419
+  },
+  {
+   "condition": [
+    "S5c",
+    "gpt-6.2-sol",
+    "L5v2",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 234.33333333333334,
+   "kept_direction": 0.5777883390912802,
+   "mean_directed_rank_ic": 0.0022960364898265886
+  },
+  {
+   "condition": [
+    "S7",
+    "mixed:gpt-6.2-sol+claude-opus-5-5",
+    "L3",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 108.66666666666667,
+   "kept_direction": 0.8276412502985689,
+   "mean_directed_rank_ic": 0.01657896770553979
+  },
+  {
+   "condition": [
+    "S7",
+    "claude-opus-5-5",
+    "L3",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 47.666666666666664,
+   "kept_direction": 0.8164591652963745,
+   "mean_directed_rank_ic": 0.017374843408910528
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L2",
+    1
+   ],
+   "cells": 3,
+   "factors_per_cell": 28.0,
+   "kept_direction": 0.9045698924731184,
+   "mean_directed_rank_ic": 0.01985167261027027
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L1",
+    1
+   ],
+   "cells": 3,
+   "factors_per_cell": 29.666666666666668,
+   "kept_direction": 0.8314176245210728,
+   "mean_directed_rank_ic": 0.014137421866334253
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L0",
+    2
+   ],
+   "cells": 3,
+   "factors_per_cell": 42.333333333333336,
+   "kept_direction": 0.8207446808510639,
+   "mean_directed_rank_ic": 0.01748210795695073
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L2",
+    2
+   ],
+   "cells": 3,
+   "factors_per_cell": 39.333333333333336,
+   "kept_direction": 0.8555942702284165,
+   "mean_directed_rank_ic": 0.014591413020295818
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L1",
+    2
+   ],
+   "cells": 3,
+   "factors_per_cell": 40.333333333333336,
+   "kept_direction": 0.9278509278509279,
+   "mean_directed_rank_ic": 0.017408266248098745
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L2",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 42.0,
+   "kept_direction": 0.851018308615337,
+   "mean_directed_rank_ic": 0.014146594661017373
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L1",
+    4
+   ],
+   "cells": 3,
+   "factors_per_cell": 48.333333333333336,
+   "kept_direction": 0.875648161362447,
+   "mean_directed_rank_ic": 0.016942178353474575
+  }
+ ],
+ "after_each_round": [
+  {
+   "condition": [
+    "anchor",
+    "gpt-6.2-sol",
+    "L2",
+    4
+   ],
+   "cells": 3,
+   "after_round_1": 4.323029239011309,
+   "after_round_2": 4.422150818671226,
+   "after_round_3": 4.585082458423091,
+   "final_set": 3.8883923516923473
+  },
+  {
+   "condition": [
+    "anchor2a",
+    "gpt-6.2-sol",
+    "L2",
+    4
+   ],
+   "cells": 3,
+   "after_round_1": 2.749299020193765,
+   "after_round_2": 2.332881265002005,
+   "after_round_3": 1.5252406913324268,
+   "final_set": 1.701662427050997
+  },
+  {
+   "condition": [
+    "S6a",
+    "gpt-6.2-sol",
+    "L2",
+    4
+   ],
+   "cells": 3,
+   "after_round_1": 3.765257994179201,
+   "after_round_2": 4.244092890925313,
+   "after_round_3": 3.457632311861969,
+   "final_set": 3.6126495718841745
+  },
+  {
+   "condition": [
+    "S5",
+    "gpt-6.2-sol",
+    "L3",
+    4
+   ],
+   "cells": 3,
+   "after_round_1": 4.60371905144513,
+   "after_round_2": 4.919404014017009,
+   "after_round_3": 4.154138607700029,
+   "final_set": 4.704154343205777
+  },
+  {
+   "condition": [
+    "S5c",
+    "gpt-6.2-sol",
+    "L3R",
+    4
+   ],
+   "cells": 3,
+   "after_round_1": 3.796898740294433,
+   "after_round_2": 2.012971035822145,
+   "after_round_3": 2.6758127279749835,
+   "final_set": 2.942796522204262
+  },
+  {
+   "condition": [
+    "S5",
+    "gpt-6.2-sol",
+    "L4",
+    4
+   ],
+   "cells": 3,
+   "after_round_1": 3.9868173060272825,
+   "after_round_2": 3.2306476043011165,
+   "after_round_3": 4.10210017543323,
+   "final_set": 4.632147346128159
+  },
+  {
+   "condition": [
+    "S5",
+    "gpt-6.2-sol",
+    "L5",
+    4
+   ],
+   "cells": 3,
+   "after_round_0": 2.691504125465871,
+   "after_round_1": 2.2908214252395296,
+   "after_round_2": 2.0470325373696157,
+   "final_set": 2.4545369706681996
+  },
+  {
+   "condition": [
+    "S5c",
+    "gpt-6.2-sol",
+    "L5v2",
+    4
+   ],
+   "cells": 3,
+   "after_round_0": 0.6343392046898017,
+   "after_round_1": 0.6343392046898017,
+   "after_round_2": 1.8136456000287158,
+   "final_set": 1.8136456000287158
+  },
+  {
+   "condition": [
+    "S7",
+    "mixed:gpt-6.2-sol+claude-opus-5-5",
+    "L3",
+    4
+   ],
+   "cells": 3,
+   "after_round_1": 4.040558462708927,
+   "after_round_2": 4.826425150875445,
+   "after_round_3": 3.29722319079586,
+   "final_set": 3.0634658783002755
+  },
+  {
+   "condition": [
+    "S7",
+    "claude-opus-5-5",
+    "L3",
+    4
+   ],
+   "cells": 3,
+   "after_round_1": 3.4936248257151377,
+   "after_round_2": 3.1469746891153623,
+   "after_round_3": 3.4924751146884656,
+   "final_set": 3.4924751146884656
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L2",
+    1
+   ],
+   "cells": 3,
+   "after_round_1": 2.8465593875982442,
+   "after_round_2": 3.4895412806059376,
+   "after_round_3": 3.1852566686444477,
+   "final_set": 3.7152494360073987
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L1",
+    1
+   ],
+   "cells": 3,
+   "after_round_1": 3.3520221472102034,
+   "after_round_2": 3.148094846516224,
+   "after_round_3": 3.145809058804969,
+   "final_set": 2.373531929123702
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L2",
+    2
+   ],
+   "cells": 3,
+   "after_round_1": 3.123353148875276,
+   "after_round_2": 2.7677029674133196,
+   "after_round_3": 2.31499425285094,
+   "final_set": 3.3474866252430613
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L1",
+    2
+   ],
+   "cells": 3,
+   "after_round_1": 3.4950522786267193,
+   "after_round_2": 3.8385042831541476,
+   "after_round_3": 4.2797478668458915,
+   "final_set": 3.720698476681914
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L2",
+    4
+   ],
+   "cells": 3,
+   "after_round_1": 3.580688168871506,
+   "after_round_2": 2.0797418296797194,
+   "after_round_3": 2.089793192357716,
+   "final_set": 3.079233997831922
+  },
+  {
+   "condition": [
+    "E3",
+    "gpt-6.2-sol",
+    "L1",
+    4
+   ],
+   "cells": 3,
+   "after_round_1": 2.467573999988955,
+   "after_round_2": 4.268269199395202,
+   "after_round_3": 3.6270737536999023,
+   "final_set": 3.363845964619634
+  }
+ ]
+}

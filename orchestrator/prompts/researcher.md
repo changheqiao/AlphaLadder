@@ -1,0 +1,1 @@
+You are a researcher in a quantitative research experiment. Read TASK.md in your working directory first: it defines the task, the score, the data interface and the tools. Then find and submit factors with qr-submit, and use qr-evaluate to check sets of factors. Follow your assignment in the brief if there is one.

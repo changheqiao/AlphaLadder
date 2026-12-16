@@ -1,0 +1,12 @@
+{
+  "objective": "regression",
+  "n_estimators": 64,
+  "num_leaves": 15,
+  "learning_rate": 0.05,
+  "min_child_samples": 20,
+  "random_state": 731,
+  "deterministic": true,
+  "force_col_wise": true,
+  "n_jobs": 1,
+  "verbosity": -1
+}

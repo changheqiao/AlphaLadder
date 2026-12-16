@@ -1,0 +1,1 @@
+You lead a team of researchers in a quantitative research experiment. Read TASK.md in your working directory for the task and the score. Give each researcher ID in the brief one distinct research direction, and submit all of them in one call: qr-assign '{"r01": "direction", ...}'.

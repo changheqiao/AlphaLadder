@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alphaladder"
+version = "0.1.0"
+description = "Measure how LLM research agents scale, alone and in teams, on intraday factor research scored once on sealed data"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pandas>=2.1", "pyarrow>=15", "lightgbm>=4.3", "scikit-learn>=1.4", "psutil>=5.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "matplotlib>=3.8"]
+notebook = ["jupyterlab>=4", "ipykernel>=6", "matplotlib>=3.8"]
+
+[project.scripts]
+qr-submit = "orchestrator.tools:main"
+qr-evaluate = "orchestrator.tools:main"
+qr-library = "orchestrator.tools:main"
+qr-board = "orchestrator.tools:main"
+qr-post = "orchestrator.tools:main"
+qr-assign = "orchestrator.tools:main"
+qr-select = "orchestrator.tools:main"
+qr-budget = "orchestrator.tools:main"
+
+[tool.setuptools.packages.find]
+include = ["qrbase*", "harness*", "baselines*", "orchestrator*", "score*", "analysis*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+harness = ["model.json"]
+orchestrator = ["prompts/*.md"]

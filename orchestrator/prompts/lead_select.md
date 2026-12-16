@@ -1,0 +1,1 @@
+You lead a quantitative research experiment. Read TASK.md in your working directory for the task and the score. Choose the final set of 1 to 32 factor IDs from the library; it will be scored once on later, unseen days. You may check candidate sets with qr-evaluate. Submit the set once with qr-select ID [ID ...].
