@@ -31,7 +31,8 @@ qr-trajectory = "orchestrator.trajectory:main"
 
 [tool.setuptools.packages.find]
 include = ["qrbase*", "harness*", "baselines*", "orchestrator*", "score*", "analysis*", "charter*", "committee_charter*",
-           "pods_claude*", "research_runtime*", "review_teams*", "swarm*"]
+           "pods_claude*", "research_runtime*", "review_teams*", "swarm*", "committee_v2*", "functional_v3*",
+           "functional_v4*", "lab_v2*", "lab_delivery*", "lab_autonomy*", "matrix_v2*"]
 namespaces = false
 
 [tool.setuptools.package-data]

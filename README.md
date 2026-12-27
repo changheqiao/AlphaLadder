@@ -165,8 +165,28 @@ With `--probe` every scripted worker also tries, once a round, each action that 
 log holds actions that the template rules out: refused under hard binding, carried out and recorded under soft.
 
 A seat's private channel to the broker is a pair of pipes made with `os.mkfifo(..., dir_fd=...)`. On a Python build
-without it (`os.mkfifo in os.supports_dir_fd` is false, as on some macOS builds) thirteen tests of that channel fail;
-the HTTP transport, the rehearsal above and every other test run.
+without it (`os.mkfifo in os.supports_dir_fd` is false, as on some macOS builds) the tests that open that channel
+fail, 58 of 1,087; the HTTP transport, the rehearsal above and every other test run.
+
+**Revised versions.** The nine templates are first designs. Several were revised after their first runs, and a
+revision keeps its rules in a package of its own, so that a run of an earlier version can still be replayed
+under the rules it ran with. A contract written from a template describes the first version only.
+
+| Version | What changed from the template | Rules and check |
+|---|---|---|
+| Functional, rolling budget | Stages draw on token grants made in order; the lead's budget, the waiting on tasks and the stop on duplicates reworked | [`orchestrator/org/rolling.py`](orchestrator/org/rolling.py) |
+| Functional V2 | The two code seats also build shared tools on request | [`orchestrator/org/tool_library.py`](orchestrator/org/tool_library.py) |
+| Functional V3 | Each seat is given only the context of its own job | [`functional_v3/`](functional_v3/) |
+| Functional V4 | A tester reports separately on the hypothesis and on what the factor adds; validators may overturn its advice | [`functional_v4/`](functional_v4/) |
+| Lab V2 | The PI also comments in the middle and at the end of a round and invites one researcher to present | [`lab_v2/`](lab_v2/) |
+| Lab, hands-off PI | The PI names one optional area for each seat and leaves every choice to the researcher | [`lab_autonomy/`](lab_autonomy/), [`lab_delivery/`](lab_delivery/) |
+| Matrix V2 | The vote is removed and the program accepts factors; researchers report to both of their leads | [`matrix_v2/`](matrix_v2/) |
+| Committee V2 | Preparing and voting are separate sessions; a run with a missing ballot fails | [`committee_v2/`](committee_v2/) |
+| Swarm, recall | When every member rests, the unspent budget goes back to the member that started the team | [`swarm_recall/`](swarm_recall/) |
+| Swarm, budget stated | The prompt says the team budget is there to be used | [`swarm_use/`](swarm_use/) |
+
+Where a version has a check of its own it is `report(trial, out)` in the package's `host/audit.py`; it reads the
+same two files as the rule checker.
 
 **What a check reads.** The rule checker ([`orchestrator/org/checker.py`](orchestrator/org/checker.py)) and the
 audits of the two charters read two files of a trial and nothing else: `trial.json`, which carries the template
@@ -199,6 +219,7 @@ included because two of the rules compare against them.
 | [`charter/`](charter/), [`committee_charter/`](committee_charter/) | Pods and the investment committee written as charters (soft level), each with its check (verified level) |
 | [`swarm/`](swarm/), [`swarm_claude/`](swarm_claude/) | A team that the program does not organize; the charters run on it |
 | [`review_teams/`](review_teams/), [`pods_claude/`](pods_claude/), [`research_runtime/`](research_runtime/) | Pods and the committee with review seats carried out by the program, the pods launchers for Claude seats, and the runtime they share |
+| [`functional_v3/`](functional_v3/), [`functional_v4/`](functional_v4/), [`lab_v2/`](lab_v2/), [`lab_autonomy/`](lab_autonomy/), [`lab_delivery/`](lab_delivery/), [`matrix_v2/`](matrix_v2/), [`committee_v2/`](committee_v2/), [`swarm_recall/`](swarm_recall/), [`swarm_use/`](swarm_use/) | Revised versions of the organizations, each with its own rules |
 | [`baselines/`](baselines/) | Momentum, reversal, the ten-factor baseline and the brute-force grid |
 | [`score/`](score/) | Manifests, the slate (every cell in one file), sealed scoring with receipts |
 | [`analysis/`](analysis/) | The registered rules and verdicts, odds of each rule firing on noise, audits, results page |
