@@ -166,7 +166,7 @@ log holds actions that the template rules out: refused under hard binding, carri
 
 A seat's private channel to the broker is a pair of pipes made with `os.mkfifo(..., dir_fd=...)`. On a Python build
 without it (`os.mkfifo in os.supports_dir_fd` is false, as on some macOS builds) the tests that open that channel
-fail, 58 of 1,087; the HTTP transport, the rehearsal above and every other test run.
+fail, 60 of 1,147; the HTTP transport, the rehearsal above and every other test run.
 
 **Revised versions.** The nine templates are first designs. Several were revised after their first runs, and a
 revision keeps its rules in a package of its own, so that a run of an earlier version can still be replayed
