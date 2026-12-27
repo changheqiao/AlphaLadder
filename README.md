@@ -198,12 +198,16 @@ run.
 what the teams found taken out. Its README lists the runs, says what was taken out and gives the commands that
 replay a run.
 
+**The results of those runs** are in [`org-results/`](org-results/): one table of every run with its tokens and
+scores, the scores on the sealed days, what each run would have delivered at each checkpoint of its spending,
+refusals and how sessions ended. `python org-results/figures.py` draws the study's nine result figures from them.
+
 ## What is in this repository, and what is not
 
 **In:** the harness, the experiment code, the agents' prompts, the design and protocol, the registry of runs, the
 verdicts of the sealed pass, the tests, a minimal example, and the organization templates, the program that
-carries them out, the two charters, and the event logs of 28 organization runs without the factors' names,
-descriptions and scores.
+carries them out, the two charters, the event logs of 28 organization runs without the factors' names,
+descriptions and scores, and the result tables of those runs with the programs that draw their figures.
 
 **Not in:** the agents' factors, the other run records (transcripts, libraries, per-factor scores), the market data, and
 the lead's reading pack. Factor code, names and descriptions are not published. Some columns of the registry hold
@@ -233,6 +237,7 @@ included because two of the rules compare against them.
 | [`docs/`](docs/) | [Harness guide](docs/HARNESS.md), protocol and registry; [DESIGN.md](DESIGN.md) has the architecture |
 | [`oos-results/`](oos-results/) | The one sealed pass |
 | [`org-run-logs/`](org-run-logs/) | The event logs of 28 organization runs, factor content taken out; replayed by `tests/test_org_run_logs.py` |
+| [`org-results/`](org-results/) | The result tables of those runs and the programs that draw the figures from them |
 
 ## Citation
 
