@@ -192,15 +192,20 @@ same two files as the rule checker.
 audits of the two charters read two files of a trial and nothing else: `trial.json`, which carries the template
 and the level, and `events.jsonl`, the broker's log. Every `org_action` event holds the action, the target the
 rule function saw, the rule and the outcome, so a rule written as a function of those can be replayed over any
-run. The run records themselves are not in this repository.
+run.
+
+**The logs of 28 runs** are in [`org-run-logs/`](org-run-logs/): for each run its `trial.json` and its event log, with
+what the teams found taken out. Its README lists the runs, says what was taken out and gives the commands that
+replay a run.
 
 ## What is in this repository, and what is not
 
 **In:** the harness, the experiment code, the agents' prompts, the design and protocol, the registry of runs, the
 verdicts of the sealed pass, the tests, a minimal example, and the organization templates, the program that
-carries them out and the two charters.
+carries them out, the two charters, and the event logs of 28 organization runs without the factors' names,
+descriptions and scores.
 
-**Not in:** the agents' factors, the run records (transcripts, libraries, per-factor scores), the market data, and
+**Not in:** the agents' factors, the other run records (transcripts, libraries, per-factor scores), the market data, and
 the lead's reading pack. Factor code, names and descriptions are not published. Some columns of the registry hold
 hashes of files that are not here.
 
@@ -227,6 +232,7 @@ included because two of the rules compare against them.
 | [`notebooks/`](notebooks/) | The pipeline, a factor lab and a trial replay |
 | [`docs/`](docs/) | [Harness guide](docs/HARNESS.md), protocol and registry; [DESIGN.md](DESIGN.md) has the architecture |
 | [`oos-results/`](oos-results/) | The one sealed pass |
+| [`org-run-logs/`](org-run-logs/) | The event logs of 28 organization runs, factor content taken out; replayed by `tests/test_org_run_logs.py` |
 
 ## Citation
 
