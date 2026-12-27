@@ -1,0 +1,34 @@
+# An academic lab: a PI and eight researchers. Researchers run their own projects; the PI reads
+# the team's work and sends each researcher advice, which does not bind.
+
+[template]
+name = "lab"
+workers = 8
+
+[[seat]]
+role = "researcher"
+count = 8
+budget_share = 0.97
+
+[[seat]]
+role = "pi"
+count = 1
+budget_share = 0.03
+
+[information]
+researcher.read = ["own", "library", "ledger", "board", "reports"]
+researcher.post = ["board"]
+pi.read = ["library", "ledger", "board"]
+pi.post = ["reports"]
+
+[rights]
+direct = "researcher"
+accept = "program"
+allocate = "fixed"
+select = "program"
+
+[advice]
+role = "pi"
+
+[knob]
+review_every = 1                  # the PI advises before every round

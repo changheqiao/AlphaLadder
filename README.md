@@ -128,10 +128,57 @@ over nine pairs.
 | `S7` | The model-composition experiment |
 | `L3R` | L3 + reading |
 
+## Organizations for a team of agents
+
+A second line of work asks how a team of agents should be organized: who works on what, who reads what, and
+whose word decides what the team delivers. The code for it is here; its paper is in preparation.
+
+**Templates.** An organization is one short file in
+[`orchestrator/org/templates/`](orchestrator/org/templates/). It names the seats, what each role may read and
+where it may post, and who holds the four decision rights (direct, accept, allocate, select). There are nine: a
+flat team and eight designs taken from human institutions (functional, divisional, pods, investment committee,
+matrix, academic lab, red team, startup). A new organization is a new file.
+
+**Three levels.** The same organization can be held in three ways.
+
+| Level | How the organization is held | Where |
+|---|---|---|
+| Soft | It is described in the agents' prompt, and the program does nothing about it | `charter/`, `committee_charter/` |
+| Verified | The same prompt, and a check that a seat's delivery must pass before it counts | `charter/`, `committee_charter/` |
+| Hard | The program carries it out and refuses an action the template rules out | `orchestrator/org/`; pods with review seats in `review_teams/` |
+
+A charter is the organization written as a section of the prompt, with its check: `text` and `Record` in
+[`charter/rules.py`](charter/rules.py) for pods and in [`committee_charter/rules.py`](committee_charter/rules.py)
+for the investment committee. A team with a charter runs on the Swarm program ([`swarm/`](swarm/)), which gives
+every member the same tools and one shared budget and organizes nothing. [`pods_claude/`](pods_claude/) starts the pods team with
+Claude seats at each of the three levels.
+
+**Trying it, with no model and no tokens.**
+
+```bash
+python -m orchestrator.org.dryrun pods hard --probe      # scripted seats on the built-in fixture
+python -m orchestrator.org.dryrun committee soft --probe --rounds 3 --out /tmp/committee-soft
+python -m orchestrator.org.checker RUN_DIR               # recount a finished run from its log
+```
+
+With `--probe` every scripted worker also tries, once a round, each action that the flat team allows, so the
+log holds actions that the template rules out: refused under hard binding, carried out and recorded under soft.
+
+A seat's private channel to the broker is a pair of pipes made with `os.mkfifo(..., dir_fd=...)`. On a Python build
+without it (`os.mkfifo in os.supports_dir_fd` is false, as on some macOS builds) thirteen tests of that channel fail;
+the HTTP transport, the rehearsal above and every other test run.
+
+**What a check reads.** The rule checker ([`orchestrator/org/checker.py`](orchestrator/org/checker.py)) and the
+audits of the two charters read two files of a trial and nothing else: `trial.json`, which carries the template
+and the level, and `events.jsonl`, the broker's log. Every `org_action` event holds the action, the target the
+rule function saw, the rule and the outcome, so a rule written as a function of those can be replayed over any
+run. The run records themselves are not in this repository.
+
 ## What is in this repository, and what is not
 
 **In:** the harness, the experiment code, the agents' prompts, the design and protocol, the registry of runs, the
-verdicts of the sealed pass, the tests, and a minimal example.
+verdicts of the sealed pass, the tests, a minimal example, and the organization templates, the program that
+carries them out and the two charters.
 
 **Not in:** the agents' factors, the run records (transcripts, libraries, per-factor scores), the market data, and
 the lead's reading pack. Factor code, names and descriptions are not published. Some columns of the registry hold
@@ -148,6 +195,10 @@ included because two of the rules compare against them.
 | [`orchestrator/`](orchestrator/) | Scheduler (rounds, budgets) and broker (jobs, library, board, ledger) |
 | | Adapters for Claude Code, Codex and a scripted fake |
 | | Team designs, the sweep launcher, read guard, memory watchdog, prompts |
+| [`orchestrator/org/`](orchestrator/org/) | Organization templates, the program that carries them out (hard level), the rule checker, a scripted rehearsal |
+| [`charter/`](charter/), [`committee_charter/`](committee_charter/) | Pods and the investment committee written as charters (soft level), each with its check (verified level) |
+| [`swarm/`](swarm/), [`swarm_claude/`](swarm_claude/) | A team that the program does not organize; the charters run on it |
+| [`review_teams/`](review_teams/), [`pods_claude/`](pods_claude/), [`research_runtime/`](research_runtime/) | Pods and the committee with review seats carried out by the program, the pods launchers for Claude seats, and the runtime they share |
 | [`baselines/`](baselines/) | Momentum, reversal, the ten-factor baseline and the brute-force grid |
 | [`score/`](score/) | Manifests, the slate (every cell in one file), sealed scoring with receipts |
 | [`analysis/`](analysis/) | The registered rules and verdicts, odds of each rule firing on noise, audits, results page |

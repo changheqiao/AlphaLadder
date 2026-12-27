@@ -65,10 +65,21 @@ class Session:
     nominated: bool = False
     agent_budget: int | None = None     # the agent's whole budget, across sessions
     agent_used_before: int = 0          # charged tokens its earlier sessions used
+    label: str | None = None            # the session's directory name, so the trajectory can join on it
 
     @property
     def researcher(self):
         return self.phase == "research"
+
+
+def compact_score(score):
+    """The scalar parts of a submission's score (no per-day series), plus its marginal and nearest factors."""
+    kept = {key: value for key, value in score.items()
+            if value is None or isinstance(value, (int, float, str, bool))}
+    for key in ("marginal", "most_similar"):
+        if key in score:
+            kept[key] = score[key]
+    return kept
 
 
 class Broker:
@@ -199,15 +210,17 @@ class Broker:
             self.log("cards_assigned", round=round_number, assignment=assignment,
                      cards=[self.cards.cards[key] for keys in assignment.values() for key in keys])
 
-    def open_session(self, agent, phase, budget, *, token_budget=None, agent_budget=None, agent_used_before=0):
+    def open_session(self, agent, phase, budget, *, token_budget=None, agent_budget=None, agent_used_before=0,
+                     label=None):
         with self.lock:
-            if phase == "research":
+            if phase == "research" or (phase == "support" and self._seat_phase(agent, phase)):
                 if not self.round_open or agent not in self.researchers:
                     raise RuntimeError("Researcher session outside a round")
                 visible, board, ledger = self.round_library, self.round_board, self.round_ledger
             else:
                 seat = (agent == "lead" and phase in {"plan", "review", "select", "propose"}) or (
-                    self.reviews is not None and agent == REVIEWER and phase == "critique")
+                    self.reviews is not None and agent == REVIEWER and phase == "critique") or (
+                    self._seat_phase(agent, phase))
                 if self.round_open or not seat:
                     raise RuntimeError("Lead session outside its phase")
                 visible, board, ledger = self.library, self.board, self.ledger()
@@ -215,10 +228,10 @@ class Broker:
             self.last_session_actions[agent] = 0
             self.sessions[token] = Session(
                 agent, phase, budget, self.round, visible, board, ledger, token_budget=token_budget,
-                agent_budget=agent_budget, agent_used_before=agent_used_before,
+                agent_budget=agent_budget, agent_used_before=agent_used_before, label=label,
             )
             self.log("session_started", agent=agent, phase=phase, round=self.round, budget_usd=budget,
-                     token_budget=token_budget)
+                     token_budget=token_budget, **({"session": label} if label else {}))
             return token
 
     def update_usage(self, token, cost):
@@ -243,7 +256,7 @@ class Broker:
                 "session_ended", agent=session.agent, phase=session.phase, round=session.round,
                 status=result.status, cost_usd=cost, tokens=result.tokens,
                 estimated_cost=result.estimated, rate_limits=result.rate_limits, transcript=str(result.transcript),
-                guard=result.guard,
+                guard=result.guard, **({"session": session.label} if session.label else {}),
             )
             if any(result.guard.values()):
                 self.log("guard_hit", agent=session.agent, phase=session.phase, round=session.round, **result.guard)
@@ -277,6 +290,26 @@ class Broker:
     def shared(self):
         return self.structure == "token_team" and self.visibility != "isolated"
 
+    # Hooks for a team run from an organization template (orchestrator/org/broker.py). Here every
+    # seat of a shared design reads the whole team's records, so each returns what it is given.
+    def _seat_phase(self, agent, phase):
+        """Whether `agent` holds a between-rounds seat that works in `phase`."""
+        return False
+
+    def _snapshot_for(self, agent):
+        """The round-open library as `agent` reads it."""
+        return self.round_library
+
+    def _base_for(self, agent):
+        """The best set that `agent`'s marginal scores are measured against."""
+        return self.team_base
+
+    def _posts_for(self, agent, posts):
+        return posts
+
+    def _records_for(self, agent, records):
+        return records
+
     def _visible(self, session):
         if session.researcher and (self.structure == "independent" or (self.structure == "token_team" and not self.shared)):
             visible = {}
@@ -294,13 +327,13 @@ class Broker:
         return {"id": entry["id"], "name": entry["name"], "why": entry["why"][:300], "by": "you" if mine else "teammate",
                 "round": entry["round"], "pnl_bps": entry["pnl_bps"], "se_bps": entry["se_bps"], "ic": entry["ic"],
                 "max_abs_corr": entry.get("max_abs_corr"), "builds_on": builds_on,
-                "in_team_best_set": entry["id"] in self.team_base["factor_ids"]}
+                "in_team_best_set": entry["id"] in self._base_for(viewer)["factor_ids"]}
 
     def team_view(self, agent):
         """The fixed-size digest of the round-open snapshot given to every agent in a shared design:
         the team's best set, then the best other factors, then the most distinct ones."""
-        snapshot = self.round_library
-        best = [key for key in self.team_base["factor_ids"] if key in snapshot]
+        snapshot, base = self._snapshot_for(agent), self._base_for(agent)
+        best = [key for key in base["factor_ids"] if key in snapshot]
         rest = sorted((key for key in snapshot if key not in best), key=lambda key: (-snapshot[key]["pnl_bps"], key))
         top = (best + rest)[:DIGEST_TOP]
         distinct = sorted((key for key in snapshot if key not in top),
@@ -311,11 +344,11 @@ class Broker:
             if position < DIGEST_SOURCES:
                 row["source"] = self.sources[key]
             rows.append(row)
-        view = {"best_set": dict(self.team_base), "factors": rows}
+        view = {"best_set": dict(base), "factors": rows}
         if self.has_board:
-            view["board"] = self.public_posts(self.round_board, agent)[:DIGEST_POSTS]
+            view["board"] = self.public_posts(self._posts_for(agent, self.round_board), agent)[:DIGEST_POSTS]
         if self.ledgered:
-            view["ledger"] = ledger.digest(self.round_trials, agent)
+            view["ledger"] = ledger.digest(self._records_for(agent, self.round_trials), agent)
         return view
 
     @staticmethod
@@ -331,10 +364,10 @@ class Broker:
                               "cv_se_bps": score and score["se_bps"]}
             self.log("team_base", round=self.round, **self.team_base)
 
-    def _marginal(self, source):
+    def _marginal(self, source, agent=None):
         """What a factor adds to the team's best set fixed at the round's start, with the standard
         error of the paired daily difference. Runs inside the submit job."""
-        base_ids = self.team_base["factor_ids"]
+        base_ids = self._base_for(agent)["factor_ids"]
         if not base_ids:
             return {}
         base_sources = [self.sources[key] for key in base_ids]
@@ -489,7 +522,7 @@ class Broker:
         shared = self.shared
         # The novelty gate compares with the round-open library and the baseline only, never with
         # work from the current round, so whether a factor passes does not depend on timing.
-        gate = [(entry["name"], "team", self.sources[k]) for k, entry in sorted(self.round_library.items())
+        gate = [(entry["name"], "team", self.sources[k]) for k, entry in sorted(self._snapshot_for(session.agent).items())
                 ] + [(n, "baseline", code) for n, code in self.reference.items()] if self.ledgered else None
 
         def score():
@@ -497,7 +530,7 @@ class Broker:
                 self._gate(source, gate)
             # A new dict: the evaluator's cached CV result is never changed.
             return {**self.compute.evaluate([source]), **self._similar(source, prior),
-                    **(self._marginal(source) if shared else {})}
+                    **(self._marginal(source, session.agent) if shared else {})}
 
         job = self._enqueue(token, "submit", score)
         submission = {"id": key, "name": name, "why": why, "agent": session.agent, "round": self.round,
@@ -522,7 +555,7 @@ class Broker:
         if self.shared:
             earlier = [(key, entry["name"], None,
                         "own" if any(item["agent"] == agent for item in entry["submissions"]) else "teammate")
-                       for key, entry in self.round_library.items() if key != exclude]
+                       for key, entry in self._snapshot_for(agent).items() if key != exclude]
         else:
             earlier = [(entry["id"], entry["name"], None, "own") for entry in self.own_accepted(agent)
                        if entry["id"] != exclude]
@@ -707,7 +740,7 @@ class Broker:
             return result
         if action == "board":
             if self.structure == "token_team" and session.researcher:
-                posts = (self.public_posts(session.board, session.agent)[:BOARD_CAP]
+                posts = (self.public_posts(self._posts_for(session.agent, session.board), session.agent)[:BOARD_CAP]
                          if self.has_board else [])
             else:
                 posts = [] if session.researcher and self.structure == "independent" else session.board
@@ -737,7 +770,8 @@ class Broker:
         if action == "ledger":
             if not self.ledgered:
                 raise ValueError("The trial ledger is not part of this design")
-            records = ledger.query(self.round_trials if session.researcher else self.trials, session.agent,
+            records = ledger.query(self._records_for(session.agent, self.round_trials if session.researcher
+                                                     else self.trials), session.agent,
                                    family=data.get("family"), verdict_name=data.get("verdict"),
                                    text=data.get("query"), card=data.get("card"), top=data.get("top"))
             self.log("read", view="ledger", records=len(records), **self._actor(session))
@@ -910,6 +944,11 @@ class Broker:
         for job, info in sorted(self.pending, key=lambda pair: (pair[1]["agent"], pair[1]["id"], pair[1]["name"])):
             key = info["id"]
             future = self.jobs[job][1]
+            # Every closed submission with its validation score or refusal, for the trajectory.
+            self.log("submission_scored", factor_id=key, job=job, agent=info["agent"], round=self.round,
+                     name=info["name"], **(
+                         {"status": "refused", "reason": str(future.exception())[:300]} if future.exception()
+                         else {"status": "scored", "score": compact_score(future.result())}))
             if future.exception():
                 self.log("factor_refused", factor_id=key, agent=info["agent"], round=self.round)
                 if self.ledgered:

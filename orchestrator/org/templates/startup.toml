@@ -1,0 +1,32 @@
+# A startup: a founder and eight generalists. The founder sets one direction for everyone and may
+# change it between rounds.
+
+[template]
+name = "startup"
+workers = 8
+
+[[seat]]
+role = "generalist"
+count = 8
+budget_share = 0.97
+
+[[seat]]
+role = "founder"
+count = 1
+kind = "manager"
+budget_share = 0.03
+
+[information]
+generalist.read = ["own", "library", "ledger", "board", "reports"]
+generalist.post = ["board"]
+founder.read = ["library", "ledger", "board"]
+founder.post = ["reports"]
+
+[rights]
+direct = "founder"
+accept = "program"
+allocate = "fixed"
+select = "program"
+
+[knob]
+pivot = "no_gain"                 # the founder may change direction after a round without a gain

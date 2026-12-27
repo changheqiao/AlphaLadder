@@ -4,6 +4,8 @@ from pathlib import Path
 import re
 import shlex
 
+from orchestrator.foreground_audit import foreground_command
+
 
 def events(path):
     if not Path(path).is_file():
@@ -18,7 +20,7 @@ def events(path):
                 yield event
 
 
-def accesses(event):
+def accesses(event, seen_foreground=None):
     if event.get("type") == "file_access":
         yield "path", event.get("path")
     message = event.get("message")
@@ -33,6 +35,15 @@ def accesses(event):
         if isinstance(inputs.get("command"), str):
             yield "command", inputs["command"]
     item = event.get("item") or (event.get("params") or {}).get("item") or {}
+    if event.get("type") in {"item.started", "item.completed"}:
+        command = foreground_command(item)
+        if command is not None:
+            # Audit the attempt even if interruption leaves no completed item.
+            key = (item.get("id"), command)
+            if seen_foreground is None or not key[0] or key not in seen_foreground:
+                if seen_foreground is not None:
+                    seen_foreground.add(key)
+                yield "command", command
     if (event.get("type") == "item.completed" and item.get("type") == "command_execution") or (
         event.get("method") == "item/completed" and item.get("type") == "commandExecution"
     ):
@@ -43,9 +54,9 @@ def inspect(path, workdir, development_store, tools_dir=None):
     allowed = [Path(workdir).resolve(), Path(development_store).resolve()]
     if tools_dir is not None:
         allowed.append(Path(tools_dir).resolve())
-    flags, scratch = [], 0
+    flags, scratch, seen_foreground = [], 0, set()
     for event in events(path):
-        for kind, value in accesses(event):
+        for kind, value in accesses(event, seen_foreground):
             if not isinstance(value, str):
                 continue
             if kind == "command":

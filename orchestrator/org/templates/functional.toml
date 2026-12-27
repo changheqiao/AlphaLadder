@@ -1,0 +1,59 @@
+# A functional team: a lead and eight workers in four stages of two (idea, code, test,
+# validation). A stage reads what the stage before it hands over; the lead assigns each worker its
+# stage work; the validation stage decides what joins the library.
+
+[template]
+name = "functional"
+workers = 8
+
+[[seat]]
+role = "lead"
+count = 1
+kind = "manager"
+budget_share = 0.04
+
+[[seat]]
+role = "idea"
+count = 2
+budget_share = 0.24
+
+[[seat]]
+role = "code"
+count = 2
+budget_share = 0.24
+
+[[seat]]
+role = "test"
+count = 2
+budget_share = 0.24
+
+[[seat]]
+role = "validation"
+count = 2
+kind = "worker"
+budget_share = 0.24
+
+[information]
+lead.read = ["library", "ledger", "board"]
+lead.post = ["reports"]
+idea.read = ["own", "reports"]
+idea.post = ["reports"]
+code.read = ["own", "reports"]
+code.post = ["reports"]
+test.read = ["own", "reports", "submissions"]
+test.post = ["reports"]
+validation.read = ["reports", "submissions"]
+validation.post = ["reports"]
+
+[rights]
+direct = "lead"
+accept = "validation"
+allocate = "fixed"
+select = "program"
+
+[pipeline]
+stages = ["idea", "code", "test", "validation"]   # work passes through them in this order, every round
+submit = "code"                   # the stage whose seats write the factors
+
+[knob]
+send_back = false                 # whether a stage may send work back to the stage before it

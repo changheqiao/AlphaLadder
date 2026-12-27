@@ -1,0 +1,21 @@
+# The flat team: eight researchers who each choose their own work and read everything. It is
+# AlphaLadder's L3 design (shared library, board, ledger and duplicate check) at eight seats.
+
+[template]
+name = "flat"
+workers = 8
+
+[[seat]]
+role = "researcher"
+count = 8
+budget_share = 1.0
+
+[information]
+researcher.read = ["own", "library", "ledger", "board"]
+researcher.post = ["board"]
+
+[rights]
+direct = "researcher"
+accept = "program"
+allocate = "fixed"
+select = "program"

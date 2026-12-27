@@ -1,6 +1,7 @@
 """Session adapters report usage and tool activity to the scheduler."""
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 import json
 import math
 import os
@@ -11,11 +12,13 @@ import signal
 import subprocess
 from tempfile import TemporaryDirectory, TemporaryFile
 import time
+from urllib.parse import urlsplit
 
 from baselines.factors import TEN_FACTORS
 from orchestrator.claude_session import PRICES, child_env, claude_cmd, parse_session, usage_cost
 from orchestrator.tools import run_tool
 from qrbase.artifacts import json_bytes
+from qrbase import egress
 from qrbase.sandbox import session_prefix
 
 
@@ -68,6 +71,10 @@ class DispatchError(RuntimeError):
     pass
 
 
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
 class FakeAdapter:
     paid = False
 
@@ -90,9 +97,9 @@ class FakeAdapter:
                     else:
                         response = run_tool(argv, request)
                 except (PermissionError, ValueError) as exc:
-                    stream.write(json_bytes({"type": "qr_tool", "argv": argv, "error": str(exc)}) + b"\n")
+                    stream.write(json_bytes({"type": "qr_tool", "argv": argv, "error": str(exc), "time": now()}) + b"\n")
                     raise
-                stream.write(json_bytes({"type": "qr_tool", "argv": argv, "response": response}) + b"\n")
+                stream.write(json_bytes({"type": "qr_tool", "argv": argv, "response": response, "time": now()}) + b"\n")
                 return response
 
             self.script(session, tool)
@@ -139,7 +146,25 @@ def environment(session):
                TMPDIR=private_tmp(session.workdir))
     if session.endpoint is not None:
         env["QR_BROKER_URL"] = session.endpoint
+    port = egress.active_port()
+    if port is not None:
+        env.update(egress.session_env(port))
     return env
+
+
+def loopback_ports(session):
+    """The ports a session may connect to when the launcher runs the egress proxy: the proxy's and
+    the broker's. None when no proxy runs (the network stays open, as before 2026-12-19)."""
+    port = egress.active_port()
+    if port is None:
+        return None
+    ports = [port]
+    if session.endpoint is not None:
+        broker = urlsplit(session.endpoint)
+        if broker.hostname not in {"127.0.0.1", "localhost"} or broker.port is None:
+            raise DispatchError(f"With the network closed the broker must be on loopback, not {session.endpoint}")
+        ports.append(broker.port)
+    return tuple(ports)
 
 
 def executable_path(program):
@@ -237,7 +262,7 @@ def claude_sandbox(session):
     """The session sandbox prefix for a Claude CLI session; paid sessions refuse to run without it.
     Writes are allowed only in the agent's workdir; the data and harness code stay read-only."""
     prefix = session_prefix(session.protected_paths, writable=session.workdir,
-                            read_only=(session.development_store, PROJECT))
+                            read_only=(session.development_store, PROJECT), loopback_ports=loopback_ports(session))
     if prefix is None:
         raise DispatchError("No session sandbox on this host; Claude sessions need sandbox-exec (macOS)")
     return prefix
@@ -341,6 +366,10 @@ class CodexAdapter:
         return {"cli": executable, "authentication": "chatgpt" if "using chatgpt" in status else "configured",
                 "proxy_variables": [key for key in PROXY_ENV if env.get(key)]}
 
+    def _permissions(self, session, config_dir):
+        protected = (config_dir / "auth.json", Path("/private/tmp"), *session.protected_paths)
+        return {path.resolve(): "deny" for path in protected}, True
+
     def _session_launch(self, session):
         executable = executable_path(self.executable)
         env = self._environment(executable, session.agent, session.tools_dir)
@@ -352,16 +381,18 @@ class CodexAdapter:
         config_dir = Path(env.get("CODEX_HOME", Path.home() / ".codex")).expanduser().resolve()
         # `:workspace` confines writes to the workdir; /tmp is denied as well so that agents cannot pass
         # files to each other there ($TMPDIR is the agent's own .tmp).
-        protected = (config_dir / "auth.json", Path("/private/tmp"), *session.protected_paths)
-        deny = ", ".join(f'{json.dumps(str(path.resolve()))}="deny"' for path in protected)
+        permissions, network = self._permissions(session, config_dir)
+        # A symlink, its target and the rollout root can all be named more than once.
+        # A TOML inline table cannot contain duplicate keys.
+        filesystem = ", ".join(f'{json.dumps(str(path))}="{access}"' for path, access in permissions.items())
         options = [
             "--disable", "multi_agent", "--disable", "multi_agent_v2", "--disable", "plugins",
             "-c", f"shell_environment_policy.include_only={json.dumps(shell_vars)}",
             "-c", "shell_environment_policy.ignore_default_excludes=true",
             "-c", 'approval_policy="never"', "-c", 'default_permissions="qr-trial"',
             "-c", 'permissions.qr-trial.extends=":workspace"',
-            "-c", f"permissions.qr-trial.filesystem={{{deny}}}",
-            "-c", "permissions.qr-trial.network.enabled=true",
+            "-c", f"permissions.qr-trial.filesystem={{{filesystem}}}",
+            "-c", f"permissions.qr-trial.network.enabled={json.dumps(network)}",
         ]
         return executable, env, options
 

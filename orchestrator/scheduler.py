@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 from threading import Condition
 
@@ -18,6 +19,7 @@ from orchestrator.lead_team_v2 import SELECT_TOKENS
 from orchestrator.review_team import REVIEWER, REVIEWER_SESSIONS_PER_PHASE
 from orchestrator.broker import LEAD_DESIGNS, Broker, serve
 from orchestrator.budget import allocate, micros
+from orchestrator import trajectory
 from orchestrator.claude_session import MIN_SESSION_USD
 from orchestrator.directions import DIVISIONS, assign as assign_directions, research_seed
 from orchestrator.tools import install_tools, post
@@ -119,14 +121,17 @@ def collaboration_stats(broker):
                 elif parent in authors:
                     cross_builds += 1
     posts = {}
-    for post in broker.board:
-        posts[post.get("kind") or "note"] = posts.get(post.get("kind") or "note", 0) + 1
+    for message in broker.board:
+        kind = message.get("kind") or "note"
+        posts[kind] = posts.get(kind, 0) + 1
     stats = {"visibility": broker.visibility, "builds_on_own": own_builds, "builds_on_teammate": cross_builds,
              "board_posts": posts, "accepted_factors": len(broker.library)}
     if broker.cards is not None:
         stats["lead_team"] = broker.cards.stats()
     if broker.reviews is not None:
         stats["review_team"] = broker.reviews.stats()
+    if getattr(broker, "rules", None) is not None:
+        stats["org"] = broker.org_stats()
     if broker.ledgered:
         records = broker.trials
         stats["ledger"] = {
@@ -211,7 +216,7 @@ class Scheduler:
     def __init__(self, config, evaluator, adapter, directory, *, jobs=None, http=False, token_budget=None,
                  protected_paths=(), cached_weight=1.0, session_tokens=None, selection="team_union",
                  pool_cap=POOL_CAP, max_outstanding=2, queue_cap=None, limits=None, visibility="isolated",
-                 reading=None, seat_models=None):
+                 reading=None, seat_models=None, resource_trace=False):
         self.config, self.evaluator, self.adapter = config, evaluator, adapter
         self.seat_models = seat_models   # a mixed team: {agent: model}, recorded with the trial; the adapter applies it
         self.directory = Path(directory).resolve()
@@ -248,6 +253,9 @@ class Scheduler:
         self.max_outstanding, self.queue_cap = max_outstanding, queue_cap
         self.visibility = visibility
         self.limits = limits          # watchdog.Limits; None runs without the resource guard
+        self.resource_trace = resource_trace
+        if resource_trace and limits is None:
+            raise ValueError("Resource tracing requires the watchdog")
         self.watchdog = None
         if not 0 < cached_weight <= 1:
             raise ValueError("The cached-input weight must be in (0, 1]")
@@ -287,14 +295,24 @@ class Scheduler:
         if self.watchdog is not None:
             self.watchdog.wait_until_resumed(agent)
         token = broker.open_session(agent, phase, budget, token_budget=soft,
-                                    agent_budget=self._budget(agent) if capped else None, agent_used_before=agent_used)
+                                    agent_budget=self._budget(agent) if capped else None, agent_used_before=agent_used,
+                                    label=root.name)
         result = SessionResult(transcript, status="failed", estimated=self.adapter.paid)
         store = self.evaluator.market.stores[0].root
         try:
             brief = {**broker.brief(token, assignment), "seed": self.config.seed,
                      "session_in_round": number, "budget_usd": budget, "baseline": self.baseline}
             name = "researcher" if phase == "research" else f"lead_{phase}"
-            if self.config.structure == "solo":
+            seat_brief = self._seat_brief(broker, agent, phase)
+            if seat_brief is not None:
+                # A seat with a brief of its own (a manager of an organization template).
+                brief = {**seat_brief, "token_budget": self._budget(agent) - agent_used if "rolling" in seat_brief
+                         else session_tokens, "session_token_budget": soft,
+                         "baseline": self.baseline, "round": round_context}
+                if continuation is not None:
+                    brief["continuation"] = continuation
+                name = "org_manager"
+            elif self.config.structure == "solo":
                 brief["solo"] = True
                 name = "solo"
             elif self.review_team and agent == REVIEWER:
@@ -334,14 +352,26 @@ class Scheduler:
                 if continuation is not None:
                     brief["continuation"] = continuation
                 name = PROMPT_BASE.get(self.visibility, "token_team.md").removesuffix(".md")
+                brief.update(self._brief_extra(broker, agent))
+            if "adaptive" in brief:
+                # Only the meter sees the hard ceiling, which includes a response reserve.
+                target, brief["token_budget"] = broker.work_balance(agent, agent_used)
+                if continuation is not None:
+                    brief["continuation"] = {**continuation, "token_budget_total": target,
+                                             "tokens_used_before": target - brief["token_budget"]}
             prompt_file = files("orchestrator") / "prompts" / f"{name}.md"
             write_json(root / "brief.json", brief)
             addenda = (PROMPT_ADDENDA.get(self.visibility, ())
                        if self.config.structure == "token_team" and agent not in {"lead", REVIEWER} else ())
-            text = prompt_file.read_text() + "".join(
-                "\n\n" + (files("orchestrator") / "prompts" / extra).read_text() for extra in addenda)
+            text = self._prompt_text(agent, phase)
+            if text is None:
+                text = prompt_file.read_text() + "".join(
+                    "\n\n" + (files("orchestrator") / "prompts" / extra).read_text() for extra in addenda)
             prompt = text + "\n\n" + json.dumps(brief, ensure_ascii=False)
-            model = self.config.lead_model if agent == "lead" else self.config.researcher_model
+            # The exact input the model received, kept for the trajectory (brief.json holds only the brief).
+            (root / "prompt.txt").write_text(prompt)
+            model = (self.config.lead_model if agent == "lead" and seat_brief is None
+                     else self.config.researcher_model)
             protected_paths = self.protected_paths
             if self.config.structure == "token_team":
                 protected_paths += tuple(path.parent for owner, path in self.workdirs.items() if owner != agent)
@@ -378,6 +408,36 @@ class Scheduler:
         if self.adapter.paid and self.config.structure != "token_team" and result.status not in {"ok", "budget", "timeout"}:
             raise DispatchError(f"{agent} {phase} session failed ({result.status}). See {transcript}")
         return result
+
+    # Hooks for a team run from an organization template (orchestrator/org/scheduler.py).
+    def _seat_brief(self, broker, agent, phase):
+        """A brief for a seat that is neither a researcher, a lead nor a reviewer; None otherwise."""
+        return None
+
+    def _brief_extra(self, broker, agent):
+        """Fields added to a token-team researcher's brief."""
+        return {}
+
+    def _prompt_text(self, agent, phase=None):
+        """A seat's whole prompt, when it does not come from the design's prompt files."""
+        return None
+
+    def _meta(self):
+        """Fields added to `trial.json`."""
+        return {}
+
+    def _role(self, agent):
+        return ("lead" if agent == "lead" else "engineer") if self.lead_team else (
+            REVIEWER if agent == REVIEWER else "researcher")
+
+    def _make_broker(self):
+        return Broker(self.directory, self.evaluator, structure=self.config.structure,
+                      researchers=self.researchers, fix=self.config.fix, workers=self.config.workers,
+                      cached_weight=self.cached_weight,
+                      reference=TEN_FACTORS if self.config.structure == "token_team" else None,
+                      max_outstanding=self.max_outstanding, queue_cap=self.queue_cap,
+                      visibility=self.visibility if self.config.structure == "token_team" else "isolated",
+                      card_seed=self.config.seed, reading=self._reading_index())
 
     def _workdir(self, agent):
         """One workdir per agent for the whole trial, outside the trial directory, so that a
@@ -449,20 +509,14 @@ class Scheduler:
         with tempfile.TemporaryDirectory(prefix="qr-tools-") as directory:
             self.tools_dir = Path(directory)
             install_tools(self.tools_dir)
-            broker = Broker(self.directory, self.evaluator, structure=self.config.structure,
-                            researchers=self.researchers, fix=self.config.fix, workers=self.config.workers,
-                            cached_weight=self.cached_weight,
-                            reference=TEN_FACTORS if self.config.structure == "token_team" else None,
-                            max_outstanding=self.max_outstanding, queue_cap=self.queue_cap,
-                            visibility=self.visibility if self.config.structure == "token_team" else "isolated",
-                            card_seed=self.config.seed, reading=self._reading_index())
+            broker = self._make_broker()
             try:
                 if budget_book:
                     budget_book.reserve(str(self.directory), self.config.spend_limit)
                 try:
                     if self.limits is None:
                         return self._run(broker)
-                    with Watchdog(broker, self.limits) as self.watchdog:
+                    with Watchdog(broker, self.limits, resource_trace=self.resource_trace) as self.watchdog:
                         broker.log("watchdog_started", **self.limits.as_dict())
                         return self._run(broker)
                 except BaseException as exc:
@@ -475,6 +529,11 @@ class Scheduler:
                 broker.close()
                 for workdir in self.workdirs.values():
                     shutil.rmtree(workdir.parent, ignore_errors=True)
+                # Finished and failed trials both get a trajectory; a killed one is rebuilt with qr-trajectory.
+                try:
+                    trajectory.build(self.directory)
+                except Exception as exc:   # never mask the trial's own outcome
+                    print(f"qr trajectory: could not build for {self.directory}: {exc}", file=sys.stderr)
 
     def _run(self, broker):
         config = self.config
@@ -490,6 +549,9 @@ class Scheduler:
                         session_token_cap=self.session_tokens)
         if self.seat_models:
             meta["seat_models"] = self.seat_models
+        meta["visibility"] = self.visibility if config.structure == "token_team" else "isolated"
+        meta.update(self._meta())
+        meta["code"] = trajectory.code_identity()
         write_json(self.directory / "trial.json", meta)
         broker.log("trial_started", **meta)
         # The ten-factor baseline's development CV, computed by the harness (not an agent try).
@@ -544,6 +606,14 @@ class Scheduler:
                         "factor_ids": without,
                         "cv_pnl_bps": self.evaluator.evaluate([sources[key] for key in without])["pnl_bps"]
                         if without else None}
+                if getattr(broker, "gate", None) is not None:
+                    # The same rule over everything the program scored: the gate's effect, kept as the pool set.
+                    pool, _ = team_pool(self.evaluator, broker.library, sources, set(nominated), cap=self.pool_cap)
+                    without = select_pool(self.evaluator, {key: sources[key] for key in pool}, evaluate_many=many)
+                    selection_record["without_gate"] = {
+                        "factor_ids": without,
+                        "cv_pnl_bps": self.evaluator.evaluate([sources[key] for key in without])["pnl_bps"]
+                        if without else None}
             if self.lead_v2:
                 # The team-union set is final, as in L3; the lead's pick is kept and scored beside it.
                 pick = broker.lead_pick
@@ -559,8 +629,10 @@ class Scheduler:
                 selection_record["lead_pick"] = lead_pick
             write_json(self.directory / "selection.json", {**selection_record, "final_set": lead_pick or diagnostic})
             broker.log("selection_built", **selection_record, final_set=diagnostic)
-        final_set = broker.finalize(diagnostic, pool=(selection_record or {}).get("without_vetoes", {}).get("factor_ids")
-                                    if self.review_team else (broker.lead_pick if self.lead_v2 else None))
+        pool_set = ((selection_record or {}).get("without_vetoes", {}).get("factor_ids") if self.review_team
+                    else (broker.lead_pick if self.lead_v2 else
+                          (selection_record or {}).get("without_gate", {}).get("factor_ids")))
+        final_set = broker.finalize(diagnostic, pool=pool_set)
         cv_score = self.evaluator.evaluate([sources[key] for key in final_set])
         result = {
             **meta, **broker.ledger(), "spent_usd": broker.spent, "final_set": final_set, "cv": cv_score,
@@ -661,6 +733,11 @@ class Scheduler:
         else:
             if self.lead_team:
                 self._lead_phase(broker, endpoint, "select", None, state)
+        return self._finish_token_team(broker, state, direction_keys)
+
+    def _finish_token_team(self, broker, state, direction_keys, idle=()):
+        """Each seat's record after the rounds, and the team's nominations. A seat in `idle` that
+        never had work to do (a gate seat with empty queues) is not a failure."""
         team = {}
         for agent, entry in state.items():
             if entry["error"] is not None:
@@ -669,11 +746,10 @@ class Scheduler:
                 team[agent] = {"status": status, "tokens": {}, "error": str(exc)[:400]}
                 continue
             last = entry["last"]
-            team[agent] = {"status": last.status if last is not None else "not_started",
+            team[agent] = {"status": last.status if last is not None else ("idle" if agent in idle else "not_started"),
                            "tokens": {**entry["totals"], "sessions": entry["sessions"]},
                            "estimated_usd": entry["cost"], "direction": direction_keys[agent],
-                           "role": ("lead" if agent == "lead" else "engineer") if self.lead_team else (
-                               REVIEWER if agent == REVIEWER else "researcher"),
+                           "role": self._role(agent),
                            "research_seed": research_seed(self.config.seed, agent),
                            "round_charged_tokens": entry["round_charged"],
                            # Budget an agent could not spend (the reserve, a round it sat out). Under a
@@ -686,7 +762,7 @@ class Scheduler:
                        round_charged_tokens=entry["round_charged"])
         if self.watchdog is not None and self.watchdog.aborted:
             for entry in team.values():
-                if entry["status"] in GOOD_STATUSES:
+                if entry["status"] in GOOD_STATUSES or entry["status"] == "idle":
                     entry["status"] = HOST_PRESSURE   # the whole cell ran under a pause too long to trust
         for agent, entry in team.items():
             accepted = [
@@ -700,7 +776,8 @@ class Scheduler:
                 source = "best_single_cv"
             entry.update(factor_ids=ids, nomination_source=source, accepted_factors=len(accepted))
         write_json(self.directory / "agent_ledger.json", team)
-        bad = [agent for agent, entry in team.items() if entry["status"] not in GOOD_STATUSES]
+        bad = [agent for agent, entry in team.items() if entry["status"] not in GOOD_STATUSES
+               and not (agent in idle and entry["status"] == "idle")]
         if bad:
             details = ", ".join(f"{agent} ({team[agent]['status']})" for agent in bad)
             raise DispatchError(f"Incomplete token team sessions. {details}")
@@ -747,6 +824,7 @@ class Scheduler:
         record. Returns the number of sessions, or None after an exception (stored on the entry)."""
         used_before = charged_tokens(entry["totals"])
         sessions = 0
+        soft = 0  # compared with the previous session only after its first result
         try:
             while sessions < limit:
                 used = charged_tokens(entry["totals"])
@@ -807,7 +885,8 @@ class Scheduler:
             target = (self.token_budget // rounds if phase == "propose"
                       else max(0, min(SELECT_TOKENS, self._budget("lead") - used_before)))
             if phase == "select":
-                done = lambda: broker.lead_pick is not None
+                def done():
+                    return broker.lead_pick is not None
         context = {"number": number, "of": rounds, "token_budget": target} if phase == "propose" else None
         sessions = self._seat_sessions(broker, endpoint, "lead", phase, entry, target, done, context,
                                        LEAD_SESSIONS_PER_PHASE, stop_when_done=self.lead_v2)
@@ -853,6 +932,8 @@ class Scheduler:
     @staticmethod
     def _eligible(broker, vetoes=True):
         """The library the team's best set and final set are drawn from: without vetoed factors in L4."""
+        if getattr(broker, "gate", None) is not None and vetoes:
+            return broker.eligible()
         if broker.reviews is None or not vetoes:
             return broker.library
         return {key: entry for key, entry in broker.library.items() if key not in broker.reviews.vetoed}
@@ -861,7 +942,18 @@ class Scheduler:
         """A session's own target: what is left of the round, or the session cap if smaller."""
         return remaining if self.session_tokens is None else min(remaining, self.session_tokens)
 
-    def _play_round(self, broker, endpoint, number, playing, directions, targets, state):
+    def _round_work_left(self, broker, agent):
+        """Whether a researcher that ended its session by itself goes on in the round. A
+        researcher's round has no finish line; a seat of an organization template may have one."""
+        return True
+
+    def _progress_counter(self, broker, agent):
+        """Optional per-step counter. Unlike tool activity this measures completed work."""
+        return None
+
+    def _play_round(self, broker, endpoint, number, playing, directions, targets, state, announced=None):
+        """`targets` is what each agent's sessions may use in the round. `announced`, when given, is
+        what the brief states as the round's budget (an allocation that a granted draw can exceed)."""
         launch = Condition()
         blocked_by, next_launch = None, 0
         order = {agent: position for position, (_, agent) in enumerate(playing)}
@@ -880,9 +972,9 @@ class Scheduler:
             return charged_tokens(result.tokens)
 
         def context(agent):
-            if self.config.rounds == 1:
+            if self.config.rounds == 1 and number == 1:
                 return None
-            return {"number": number, "of": self.config.rounds, "token_budget": targets[agent]}
+            return {"number": number, "of": max(number, self.config.rounds), "token_budget": (announced or targets)[agent]}
 
         def resume(agent, reason):
             return {"session": state[agent]["sessions"] + 1, "tokens_used_before": charged_tokens(state[agent]["totals"]),
@@ -910,6 +1002,7 @@ class Scheduler:
             hard = self._budget(agent) - charged_tokens(state[agent]["totals"])
             soft = self._soft(min(targets[agent], hard))
             try:
+                progress = self._progress_counter(broker, agent)
                 result = self._session(broker, endpoint, "research", agent, None, assignment,
                                        on_response=responded, token_budget=hard, soft_budget=soft,
                                        agent_used=charged_tokens(state[agent]["totals"]), round_context=context(agent),
@@ -933,9 +1026,14 @@ class Scheduler:
             result = state[agent]["last"]
             # Within the round: continue while the round and the total have budget left and the
             # agent keeps working.
-            while self.adapter.paid and state[agent]["sessions"] < MAX_TOKEN_SESSIONS:
+            while self.adapter.paid:
                 total_left = self._budget(agent) - charged_tokens(state[agent]["totals"])
                 round_left = targets[agent] - used_in_round
+                if progress is not None and not progress(result, min(total_left, round_left), soft,
+                                                         state[agent]["sessions"]):
+                    break
+                if state[agent]["sessions"] >= MAX_TOKEN_SESSIONS:
+                    break
                 if total_left < CONTINUE_MIN_TOKENS:
                     state[agent]["exhausted"] = True
                     break
@@ -952,7 +1050,8 @@ class Scheduler:
                 elif status in {"ok", TIMEOUT_WITH_WORK}:
                     # A timed-out session continues only if it did tool work (otherwise its status
                     # stays "timeout"), so a hanging agent cannot hold the sweep.
-                    if status == "ok" and not broker.activity_in_last_session(agent):
+                    if progress is None and status == "ok" and not (broker.activity_in_last_session(agent)
+                                                                    and self._round_work_left(broker, agent)):
                         break
                     reason = "timeout" if status == TIMEOUT_WITH_WORK else "agent_stopped"
                 else:

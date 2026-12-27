@@ -1,0 +1,29 @@
+[template]
+name = "pods"
+workers = 8
+
+[[seat]]
+role = "researcher"
+count = 8
+group = "pod"                     # four pods of two
+budget_share = 0.97
+
+[[seat]]
+role = "cio"
+count = 1
+budget_share = 0.03
+
+[information]
+researcher.read = ["own", "pod.library", "pod.ledger", "pod.board"]
+researcher.post = ["pod.board"]
+cio.read = ["pod.scores"]         # each pod's development scores, no factor code
+cio.post = []
+
+[rights]
+direct = "researcher"
+accept = "program"
+allocate = "cio"                  # moves budget between pods at the start of each round
+select = "program"
+
+[knob]
+reallocation_rate = 0.25          # largest share of a round's budget the CIO may move

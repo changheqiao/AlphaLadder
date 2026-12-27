@@ -150,7 +150,7 @@ def directory_bytes(path):
 
 class Watchdog:
     def __init__(self, broker, limits=Limits(), *, tree=tree_usage, host=host_state, size=directory_bytes,
-                 kill=None, clock=time.monotonic):
+                 kill=None, clock=time.monotonic, resource_trace=False):
         self.broker, self.limits = broker, limits
         self.tree, self.host, self.size, self.clock = tree, host, size, clock
         self.kill = kill or (lambda pid: os.kill(pid, signal.SIGKILL))
@@ -166,6 +166,10 @@ class Watchdog:
         self.unmeasured_logged = False
         self.stop = threading.Event()
         self.thread = None
+        self.trace = None
+        if resource_trace:
+            from orchestrator.resource_trace import ResourceTrace
+            self.trace = ResourceTrace(broker.directory, limits)
 
     def register(self, agent, pid, workdir):
         with self.lock:
@@ -176,6 +180,8 @@ class Watchdog:
             self.sessions.pop(agent, None)
 
     def __enter__(self):
+        if self.trace is not None:
+            self.trace.start()
         self.thread = threading.Thread(target=self._loop, name="qr-watchdog", daemon=True)
         self.thread.start()
         return self
@@ -185,12 +191,16 @@ class Watchdog:
         if self.thread is not None:
             self.thread.join()
         self.broker.paused = None
+        if self.trace is not None:
+            self.trace.close()
 
     def _loop(self):
         while not self.stop.wait(self.limits.interval):
             try:
                 self.tick()
             except Exception as exc:   # the guard must never take a trial down
+                if self.trace is not None:
+                    self.trace.errors["watchdog"] += 1
                 self.broker.log("watchdog_error", error=str(exc)[:300])
 
     def _hit(self, kind, **fields):
@@ -254,6 +264,8 @@ class Watchdog:
             self.last_workdir_check = now
             for agent, (_, workdir) in sessions.items():
                 self._check_workdir(agent, workdir)
+        if self.trace is not None:
+            self.trace.sample(self.broker, usage, available, swap, growth)
 
     def _check_workdir(self, agent, workdir):
         limits = self.limits

@@ -25,11 +25,15 @@ qr-post = "orchestrator.tools:main"
 qr-assign = "orchestrator.tools:main"
 qr-select = "orchestrator.tools:main"
 qr-budget = "orchestrator.tools:main"
+qr-wait = "orchestrator.tools:main"
+qr-toolbox = "orchestrator.tools:main"
+qr-trajectory = "orchestrator.trajectory:main"
 
 [tool.setuptools.packages.find]
-include = ["qrbase*", "harness*", "baselines*", "orchestrator*", "score*", "analysis*"]
+include = ["qrbase*", "harness*", "baselines*", "orchestrator*", "score*", "analysis*", "charter*", "committee_charter*",
+           "pods_claude*", "research_runtime*", "review_teams*", "swarm*"]
 namespaces = false
 
 [tool.setuptools.package-data]
 harness = ["model.json"]
-orchestrator = ["prompts/*.md"]
+orchestrator = ["prompts/*.md", "org/templates/*.toml"]

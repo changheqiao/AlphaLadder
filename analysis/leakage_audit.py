@@ -108,8 +108,9 @@ def snippet(text, start, width=100):
 
 def transcript_texts(transcript):
     """(source, text) for every command and tool input in one transcript."""
+    seen_foreground = set()
     for event in transcript_events(transcript):
-        for kind, value in accesses(event):
+        for kind, value in accesses(event, seen_foreground):
             if kind == "command" and isinstance(value, str):
                 yield "command", value
         message = event.get("message")

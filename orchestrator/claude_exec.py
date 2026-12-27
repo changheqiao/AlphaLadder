@@ -232,7 +232,7 @@ class MeteredClaudeAdapter(ClaudeAdapter):
         requests, latest, limits = {}, {}, []
         current, final, rejected, state, lingered = None, None, False, None, False
         last = {"at": time.monotonic(), "requests_at_result": None}
-        tail = JsonlTail()
+        tail = JsonlTail(session.transcript.with_name("line-times.jsonl"))
         start = time.monotonic()
         deadline = start + self.timeout
         first_response_deadline = min(deadline, start + self.first_response_seconds)
