@@ -38,6 +38,7 @@ tokens: cached input counts at 0.1. A team was told it had 12,000,000 (`function
 | `repeated-work.csv` | 22 | a run with a final set (the flat run is not in it) |
 | `refusals.csv` | 140 | a run, a kind of refusal, a rule and a role |
 | `session-ends.csv` | 28 | a run: how its sessions ended and where its unspent budget lay |
+| `runs-20261231.csv` | 6 | a later run, in the columns of `runs.csv`; see "Six later runs" |
 
 An empty cell means the run has no such value. Five runs ended without a final set and have no score.
 
@@ -149,6 +150,44 @@ from them, and it agrees: submissions and scored submissions in all 28 runs, org
 all 28 (11,849 and 22), and both token counts in 27. The run `pods-first-run` stopped with its sessions open, so
 its log has no closed session; its tokens are the usage metered up to then. `tests/test_org_results.py` does the
 count.
+
+## Six later runs
+
+`runs-20261231.csv` holds six runs of 2026-12-31 and 2027-01-01 in the columns of `runs.csv`. Each of them is an
+earlier run with one or two rules added that the program carries out. The organization, the budgets, the model
+and the seed are the earlier run's.
+
+| Run | The earlier run | Rules added |
+|---|---|---|
+| `committee-v1-delivery` | `committee-v1` | reserve, return session |
+| `matrix-v1-delivery` | `matrix-v1` | reserve, return session |
+| `committee-v2-first-run-delivery` | `committee-v2-first-run` | return session |
+| `lab-v2-first-run-delivery` | `lab-v2-first-run` | return session |
+| `committee-verified-rest-opus` | `committee-soft-opus` | the charter's checks, rest check |
+| `committee-verified-rest-haiku` | `committee-verified-haiku` | rest check |
+
+- **Reserve.** A seat that still owes a delivery and has fewer than 30,000 tokens of its grant for the phase left
+  can only deliver and read its budget. A delivery is a member's votes on the round's candidates, a review or a
+  talk.
+- **Return session.** A seat whose sessions of a phase ended with a delivery still owed gets one more session of
+  30,000 tokens, in which it can only deliver and read its budget. At most once a phase.
+- **Rest check.** A researcher of the committee team can go to rest once it has used 90% of its allocation for
+  the round, 624,375 of 693,750 tokens. An earlier request is refused, with the count so far.
+
+How to read the rows:
+
+- The scores are development scores. The sealed days were not used for these runs, and the other tables do not
+  hold them.
+- `committee-v2-first-run-delivery` has no final set. One member's ballot was still missing after its return
+  session in round 1, and a run of this version stops there, as the first run did in round 2.
+- `matrix-v1-delivery` was flagged by the review program, because phases closed without their delivery, and
+  passed by a person (`review_method` is `manual`). `matrix-v1` was flagged for the same reason.
+- In the four runs with GPT seats, a session's first reply was charged about 10,000 tokens more than in the
+  earlier runs: the list of paths closed to the seat was longer, and the start of the context met the cache less
+  often. This weighs on a session of 30,000 tokens.
+- Each run was made once, so a difference between a run and its earlier run carries the chance of a single run.
+
+The logs of these runs are not published yet.
 
 ## What is not here
 

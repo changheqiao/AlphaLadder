@@ -201,6 +201,8 @@ replay a run.
 **The results of those runs** are in [`org-results/`](org-results/): one table of every run with its tokens and
 scores, the scores on the sealed days, what each run would have delivered at each checkpoint of its spending,
 refusals and how sessions ended. `python org-results/figures.py` draws the study's nine result figures from them.
+Six later runs, each an earlier run with a delivery rule or a rest check that the program carries out, have a
+table of their own there.
 
 ## What is in this repository, and what is not
 

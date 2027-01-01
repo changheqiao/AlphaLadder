@@ -28,6 +28,15 @@ def test_every_table_names_its_runs_by_the_folders_of_the_logs():
         assert {row["run"] for row in table(name)} <= FOLDERS
 
 
+def test_the_six_later_runs_have_the_columns_of_the_run_table():
+    later, runs = table("runs-20261231.csv"), table("runs.csv")
+    assert list(later[0]) == list(runs[0]) and len(later) == 6
+    assert [row["run"] for row in later if not row["cv_bps"]] == ["committee-v2-first-run-delivery"]
+    assert {row["baseline_bps"] for row in later if row["cv_bps"]} <= {row["baseline_bps"] for row in runs if row["cv_bps"]}
+    for row in later:
+        assert int(row["folded"]) <= int(row["allocated"]) and row["rounds"] in ("", "2")
+
+
 def test_what_the_logs_hold_agrees_with_the_tables():
     actions, refused = {}, {}
     for row in table("refusals.csv"):
